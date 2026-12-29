@@ -64,16 +64,16 @@ window.crearEscena = lienzo => {
   uniform sampler2DShadow Z; uniform vec3 fondo, ojo; uniform float sombra, noche, bruma, escala;
   void main(){ if(sombra>.5){ o=vec4(1); return; }
     vec3 m=normalize(n);
-    vec3 q=l.xyz*.5+.5; float s=0.; for(int i=-1;i<2;i++) for(int j=-1;j<2;j++) s+=texture(Z,vec3(q.xy+vec2(i,j)*.0007,q.z-.0018)); s/=9.;
+    vec3 q=l.xyz*.5+.5; float s=0.; float abre=suelo>.5?.0022:.0009; for(int i=-2;i<3;i++) for(int j=-2;j<3;j++) s+=texture(Z,vec3(q.xy+vec2(i,j)*abre,q.z-.0028)); s/=25.;
     if(any(greaterThan(abs(l.xy),vec2(1)))) s=1.;
     vec3 L=normalize(vec3(-.55,1.,.42)), ver=normalize(ojo-w); float d=max(dot(m,L),0.);
-    vec3 r; if(suelo>.5) r=fondo*mix(mix(.86,.62,noche),1.,s);
+    vec3 r; if(suelo>.5) r=fondo*mix(mix(.92,.74,noche),1.,s);
     else { float amb=mix(.66,.5,noche), dir=mix(.46,.44,noche); r=c*(amb+dir*d*s);
       vec2 a=abs(v.xy); float lejos=clamp(1.-fwidth(v.z)*2.2,0.,1.);
       if(boton<.5){
         if(abs(n.y)<.5||abs(v.z)>.001){ // costados: junta entre ladrillos y arista vertical
-          float f=fract(v.z), jz=min(f,1.-f); r*=1.-.34*lejos*(1.-smoothstep(.0,.05,jz)); r*=1.-.16*lejos*smoothstep(.86,1.,min(a.x,a.y)); }
-        else { float e=max(a.x,a.y), h=length(v.xy); r*=1.+.1*smoothstep(.86,.97,e)-.2*(1.-smoothstep(.62,.82,h)); }
+          float f=fract(v.z), jz=min(f,1.-f); r*=1.-.17*lejos*(1.-smoothstep(.0,.07,jz)); r*=1.-.07*lejos*smoothstep(.8,1.,min(a.x,a.y)); }
+        else { float e=max(a.x,a.y), h=length(v.xy); r*=1.+.05*smoothstep(.8,1.,e)-.12*(1.-smoothstep(.6,.86,h)); }
       } else if(n.y>.5) r*=1.05;
       float br=pow(max(dot(m,normalize(L+ver)),0.),36.); r+=vec3(.26,.25,.23)*br*s;
       float calor=step(.35,c.r-c.b); r=mix(r,c*1.12,noche*calor*.5); }
@@ -141,7 +141,7 @@ window.crearEscena = lienzo => {
   const C = {
     portada: [-.5, .62, 19, .6], pregunta: [-.25, .85, 16, 0], datos: [.35, .32, 14.5, 1.7], depurar: [.55, .62, 16, 0], medir: [.75, .6, 17, .2], hallazgo: [.1, .74, 18.5, 0], decidir: [0, 1.12, 17.5, 0],
     registros: [.7, .42, 12, 1.2], cruce: [.08, .62, 18.5, 0], agua: [.7, .5, 15.5, .2], focal: [.5, .62, 13.5, 0], alerta: [.9, .75, 15.5, .2], avance: [-.6, .5, 15.5, .5], empresa: [-.45, .46, 15.5, .4],
-    fondo: [.3, 1.05, 21, 0, 0, .95], noche: [-.9, .4, 13.5, .3, 1]
+    fondo: [.3, 1.05, 21, 0, 0, .95], noche: [-.9, .4, 13.5, .3, 1, .93]
   };
   F.fondo = F.decidir;
 
