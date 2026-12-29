@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Julián Umaña · Portafolio de análisis de datos</title>
+<meta name="description" content="Portafolio de Julián Umaña, economista y analista de datos en Bogotá: cómo se construye una decisión con datos, con visores, tableros y presentaciones reales.">
+<meta name="claude:search" content="Sitio de portafolio de Julián Umaña, economista y analista de datos en Bogotá. La portada resume experiencia 2018–2026 en una línea de tiempo que lleva a cada cargo, además de estudios, herramientas y contacto. Debajo cuenta cómo se construye una decisión con un mapa 3D de ladrillos de 1.109 sectores de Bogotá, con buscador, y muestra visores, tableros y láminas. El color cambia con cada entidad y hay modo claro y oscuro.">
+<meta name="theme-color" content="#fcfbf8">
+<script>(()=>{let t;try{t=localStorage.getItem("tema")}catch(e){}document.documentElement.dataset.tema=t||(matchMedia("(prefers-color-scheme:dark)").matches?"oscuro":"claro")})()</script>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<canvas id="escena" aria-hidden="true"></canvas>
+<div id="lentes" aria-hidden="true"></div>
+
+<header class="nav vidrio" data-lente>
+  <a class="marca" href="#inicio">Julián Umaña</a>
+  <nav aria-label="Principal">
+    <a href="#decision">Decisión</a><a href="#trayectoria">Trayectoria</a><a href="#aporte">Aporte</a><a href="#contacto">Contacto</a>
+  </nav>
+  <button type="button" class="tema" id="tema"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+  <span class="avance" aria-hidden="true"><i></i></span>
+</header>
+
+<main id="contenido">
+
+<section class="acto portada" id="inicio" data-escena="portada">
+  <div class="marco">
+    <div class="quien">
+      <h1>Julián <span class="clave">Umaña</span></h1>
+      <p class="oficio"><b>Analista de datos</b> y economista, especialista en Finanzas</p>
+      <p class="entrada">Recojo, depuro y analizo información para que otras personas decidan con claridad.</p>
+      <dl class="logros">
+        <div><dt>años de experiencia</dt><dd>+7</dd></div>
+        <div><dt>de registros analizados</dt><dd>+7 <span>millones</span></dd></div>
+        <div><dt>organizaciones</dt><dd>7</dd></div>
+      </dl>
+      <p class="acciones"><a class="boton fuerte" href="#decision">Ver cómo trabajo</a></p>
+    </div>
+    <div class="ficha vidrio" data-lente>
+    <div class="tiempo">
+      <p class="rotulo">Experiencia · elija un cargo</p>
+      <ol tabindex="-1">
+        <li><a class="hito" data-ent="coalicion" href="#educacion"><span>2018–2020 y 2022–2023</span><i aria-hidden="true"></i><strong>Coalición por el Derecho a la Educación</strong></a></li>
+        <li><a class="hito" data-ent="paquirri" href="#paquirri"><span>2020–2022</span><i aria-hidden="true"></i><strong>Producciones Paquirri</strong></a></li>
+        <li><a class="hito" data-ent="aero" href="#aeronautica"><span>2023–2024</span><i aria-hidden="true"></i><strong>Aeronáutica Civil</strong></a></li>
+        <li><a class="hito" data-ent="igualdad" href="#igualdad"><span>2024–2026</span><i aria-hidden="true"></i><strong>Ministerio de Igualdad</strong></a></li>
+        <li><a class="hito" data-ent="ambiente" href="#ambiente"><span>Ene.–oct. 2026</span><i aria-hidden="true"></i><strong>Ministerio de Ambiente</strong></a></li>
+        <li><a class="hito" data-ent="dane" href="#dane"><span>Ene.–dic. 2026</span><i aria-hidden="true"></i><strong>DANE, Censos y Demografía</strong></a></li>
+        <li><a class="hito" data-ent="bogota" href="#victimas"><span>Jul. 2026–hoy</span><i aria-hidden="true"></i><strong>Observatorio de Víctimas, Alcaldía de Bogotá</strong></a></li>
+      </ol>
+    </div>
+    <div class="vistazo">
+      <div><h2>Estudios</h2><ul>
+        <li>Economía, Universidad del Magdalena <small>2018</small></li>
+        <li>Especialización en Finanzas, UPTC <small>2020</small></li>
+        <li>Especialización en Analítica de Datos, CUN <small>en curso</small></li></ul></div>
+      <div><h2>Herramientas</h2><p>SQL, Python, Power BI, Power Query, Excel avanzado, QGIS, ArcGIS y KoboToolbox</p></div>
+      <div><h2>Qué hago</h2><p>Bases depuradas, indicadores, tableros, informes, estadística y econometría. <a href="#aporte">Ver mi aporte</a></p></div>
+      <div><h2>Contacto</h2><ul>
+        <li>Bogotá, Colombia</li>
+        <li><a href="https://www.linkedin.com/in/juli%C3%A1n-camilo-uma%C3%B1a-lancheros/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="acto" id="decision" data-escena="pregunta" data-paso="1" data-nota="Cada ladrillo es uno de los 1.109 sectores de Bogotá, en la casilla más cercana a su lugar; en ámbar, uno solo">
+  <div class="marco"><article class="lado tarjeta vidrio" data-lente>
+    <p class="rotulo">Una decisión se construye dato por dato</p>
+    <h2>Todo empieza por <span class="clave">una pregunta</span> que alguien tiene que responder</h2>
+    <p>Bogotá recibe hogares víctimas del conflicto que necesitan dónde vivir, con colegio, salud y transporte cerca. ¿En qué sectores conviene ubicarlos?</p>
+    <p>Participé en la construcción del índice que ayuda a responderla, el ILSIS V2, y lo uso aquí para mostrar cómo trabajo, porque el orden es el mismo en una entidad pública o en una empresa.</p>
+  </article></div>
+</section>
+
+<section class="acto" data-escena="datos" data-paso="2" data-nota="Composición ilustrativa: la información antes de ordenarla">
+  <div class="marco"><article class="lado tarjeta vidrio" data-lente>
+    <p class="rotulo">Los datos</p>
+    <h2>La información llega de muchas partes y <span class="clave">casi nunca</span> viene lista</h2>
+    <p>Las calles vienen de una fuente, los sectores de otra y los servicios de varias más, cada una con su formato, su fecha y sus vacíos. Antes de calcular reviso qué mide cada una y hasta dónde alcanza.</p>
+    <dl class="cifras"><div><dt>tramos de vía</dt><dd>136.957</dd></div><div><dt>sectores catastrales</dt><dd>1.109</dd></div></dl>
+    <p class="fuente">Fuente: malla vial de Bogotá (2024) y sectores UAECD v12.22.</p>
+  </article></div>
+</section>
+
+<section class="acto" data-escena="depurar" data-paso="3" data-nota="Composición ilustrativa: cada registro en su lugar">
+  <div class="marco"><article class="lado tarjeta vidrio" data-lente>
+    <p class="rotulo">La depuración</p>
+    <h2>Un <span class="clave">error pequeño</span> en la base cambia la ruta completa</h2>
+    <p>Si dos calles se dibujaron sin tocarse, el computador cree que no hay paso y da un rodeo que nadie haría a pie. La red se revisó y se corrigió antes de medir la primera distancia.</p>
+    <dl class="cifras"><div><dt>calles que casi se tocaban</dt><dd>460</dd></div><div><dt>puntos repetidos</dt><dd>398</dd></div><div><dt>cruces sin unir</dt><dd>110</dd></div></dl>
+    <p class="fuente">Correcciones a la malla vial. Fuente: ILSIS V2, Bogotá, 2026.</p>
+  </article></div>
+</section>
+
+<section class="acto" data-escena="medir" data-paso="4" data-nota="Más alto, mejor nota del sector (ILSIS V2, inmediatez, 2026, dato preliminar)">
+  <div class="marco"><article class="lado tarjeta vidrio" data-lente>
+    <p class="rotulo">El análisis</p>
+    <h2>La forma de medir también es <span class="clave">una decisión</span></h2>
+    <p>La primera versión del índice medía en línea recta y la segunda sigue las calles, como camina la gente. Se conservaron las mismas variables y los mismos pesos para saber cuánto cambiaba el resultado solo por medir mejor.</p>
+    <figure class="ruta">
+      <svg viewBox="0 0 480 150" role="img" aria-label="Esquema de una manzana: en línea recta el trayecto es corto y por las calles rodea dos manzanas">
+        <g class="cuadras"><rect x="24" y="14" width="96" height="52" rx="6"/><rect x="136" y="14" width="96" height="52" rx="6"/><rect x="248" y="14" width="96" height="52" rx="6"/><rect x="360" y="14" width="96" height="52" rx="6"/><rect x="24" y="84" width="96" height="52" rx="6"/><rect x="136" y="84" width="96" height="52" rx="6"/><rect x="248" y="84" width="96" height="52" rx="6"/><rect x="360" y="84" width="96" height="52" rx="6"/></g>
+        <path d="M16 142 352 8" stroke="currentColor" opacity=".6" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>
+        <path class="trazo" d="M16 142V75H240V8H352" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="16" cy="142" r="7" fill="currentColor"/><circle cx="352" cy="8" r="7" fill="#f59e0b" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      <figcaption><span class="raya puntos"></span>Línea recta (V1)<span class="raya"></span>Por las calles (V2) · esquema ilustrativo</figcaption>
+    </figure>
+    <p class="fuente">Rutas a pie más cortas (algoritmo de Dijkstra), calculadas en Python.</p>
+  </article></div>
+</section>
+
+<section class="acto" data-escena="hallazgo" data-paso="5" data-nota="En ámbar, los 499 sectores que cambiaron de grupo en emergencia; los otros 610 no cambiaron">
+  <div class="marco"><article class="lado tarjeta vidrio" data-lente>
+    <p class="rotulo">El hallazgo</p>
+    <h2>Medir por las calles movió de grupo a <span class="clave">casi la mitad</span> de los sectores</h2>
+    <p>Con otra distancia, las prioridades ya no son las mismas en dos de las tres etapas de atención.</p>
+    <ul class="barras">
+      <li><span>Emergencia</span><i><b style="--v:45%" class="clave"></b></i><strong>45%</strong></li>
+      <li><span>Inmediatez</span><i><b style="--v:43%"></b></i><strong>43%</strong></li>
+      <li><span>Integración local</span><i><b style="--v:15%"></b></i><strong>15%</strong></li>
+    </ul>
+    <p class="fuente">Porcentaje de los 1.109 sectores que cambió de decil entre V1 y V2 (499, 481 y 165). Fuente: visor ILSIS V2, Bogotá, 2026 (dato preliminar).</p>
+  </article></div>
+</section>
+
+<section class="acto" id="mapa" data-escena="decidir" data-paso="6" data-nota="Más alto, mejor nota; en ámbar, el 10% mejor. Pase el puntero o toque un sector">
+  <div class="marco"><article class="lado tarjeta vidrio" data-lente>
+    <p class="rotulo">La decisión</p>
+    <h2>El resultado queda en manos de <span class="clave">quien decide</span></h2>
+    <p>Un análisis sirve cuando otra persona puede consultarlo sin ayuda. Elija la etapa y busque un sector para ver cómo quedó.</p>
+    <div class="segmento" role="group" aria-label="Etapa de atención">
+      <button type="button" data-etapa="0" aria-pressed="true">Inmediatez</button><button type="button" data-etapa="1" aria-pressed="false">Emergencia</button><button type="button" data-etapa="2" aria-pressed="false">Integración</button>
+    </div>
+    <label class="campo"><span class="rotulo">Buscar un sector</span><input id="buscar" aria-label="Buscar un sector" type="search" list="sectores" autocomplete="off" placeholder="Por ejemplo, La Favorita"><datalist id="sectores"></datalist></label>
+    <div class="lectura" aria-live="polite"><p><strong id="s-nombre"></strong><span id="s-local"></span></p><p class="nota"><b id="s-nota"></b><span>de 100</span></p><p class="puesto" id="s-puesto"></p></div>
+    <p class="acciones"><a class="boton fuerte" href="https://eleskigal.github.io/ilsis-v2/" target="_blank" rel="noopener">Abrir el visor completo</a><button type="button" class="boton claro" data-ver="ilsis">Ver captura</button></p>
+    <p class="fuente">Nota de 0 a 100 por sector. Fuente: ILSIS V2, Consejería de Paz, Víctimas y Reconciliación, Bogotá, 2026 (dato preliminar).</p>
+  </article></div>
+</section>
+
+<section class="acto ancho" id="trayectoria" data-escena="fondo">
+  <div class="marco">
+    <div class="cabeza"><p class="rotulo">Trayectoria</p>
+    <h2>El <span class="clave">mismo método</span>, aplicado a preguntas distintas</h2>
+    <p>He trabajado con datos sociales, presupuestales, ambientales, financieros y educativos. Elija un cargo para ver qué se necesitaba decidir, con qué datos y qué entregué.</p></div>
+    <ol class="linea vidrio" data-lente>
+      <li class="eje" aria-hidden="true"><span></span><i>2018</i><i>2019</i><i>2020</i><i>2021</i><i>2022</i><i>2023</i><i>2024</i><i>2025</i><i>2026</i></li>
+      <li><a data-ent="bogota" href="#victimas"><span>Observatorio Distrital de Víctimas</span><b style="--a:9;--z:10"></b><em>desde jul. 2026</em></a></li>
+      <li><a data-ent="dane" href="#dane"><span>DANE</span><b style="--a:9;--z:10"></b><em>2026</em></a></li>
+      <li><a data-ent="ambiente" href="#ambiente"><span>Ministerio de Ambiente</span><b style="--a:9;--z:10"></b><em>2026</em></a></li>
+      <li><a data-ent="igualdad" href="#igualdad"><span>Ministerio de Igualdad y Equidad</span><b style="--a:7;--z:10"></b><em>2024–2026</em></a></li>
+      <li><a data-ent="aero" href="#aeronautica"><span>Aeronáutica Civil</span><b style="--a:6;--z:8"></b><em>2023–2024</em></a></li>
+      <li><a data-ent="coalicion" href="#educacion"><span>Coalición por el Derecho a la Educación</span><b style="--a:1;--z:4"></b><b style="--a:5;--z:7"></b><em>2018–2020 y 2022–2023</em></a></li>
+      <li><a data-ent="paquirri" href="#paquirri"><span>Producciones Paquirri S.A.S.</span><b style="--a:3;--z:6"></b><em>2020–2022</em></a></li>
+    </ol>
+    <p class="fuente">Años calendario de cada vinculación, según mi hoja de vida.</p>
+  </div>
+</section>
+
+<section class="acto" id="victimas" data-ent="bogota" data-escena="registros" data-nota="Composición ilustrativa: registros apilados en columnas, como en un archivo Parquet">
+  <div class="marco"><article class="lado tarjeta vidrio" data-lente>
+    <p class="rotulo">Jul. 2026 – hoy · Economista</p>
+    <h2>Observatorio Distrital de <span class="clave">Víctimas</span></h2>
+    <p class="entidad">Secretaría General de la Alcaldía Mayor de Bogotá</p>
+    <dl class="hilo">
+      <div><dt>Pregunta</dt><dd>¿Cómo viven las víctimas del conflicto en Bogotá y qué reciben de la ciudad?</dd></div>
+      <div><dt>Datos</dt><dd>Más de 7 millones de registros del Registro Único de Víctimas y 565 registros de seguimiento al gasto distrital (2023–2025).</dd></div>
+      <div><dt>Análisis</dt><dd>Depuración en Python sobre archivos Parquet, indicadores, mapas y un catálogo de fuentes con criterios de calidad.</dd></div>
+      <div><dt>Para decidir</dt><dd>Visores en Power BI, informes y piezas que explican los resultados a públicos distintos.</dd></div>
+    </dl>
+    <p class="chips"><span>Python</span><span>Parquet</span><span>Power BI</span><span>KoboToolbox</span></p>
+  </article></div>
+</section>
+
+<section class="acto ancho" id="obra" data-ent="bogota" data-escena="fondo">
+  <div class="marco">
+    <div class="cabeza"><p class="rotulo">Observatorio Distrital de Víctimas · Trabajo realizado</p>
+    <h2>De la encuesta al tablero, y del tablero a <span class="clave">la conversación</span></h2></div>
+    <div class="galeria">
+      <figure class="g7"><button type="button" class="pantalla" data-ver="pbi-pobreza" aria-label="Ampliar imagen. Visor en Power BI de la Encuesta Multipropósito 2025: 30,7% de las personas en hogares que reportan víctimas está en pobreza monetaria, frente a 21,3% en el resto"><img src="obra/pbi-pobreza.jpg" width="982" height="750" alt="Visor en Power BI de la Encuesta Multipropósito 2025: 30,7% de las personas en hogares que reportan víctimas está en pobreza monetaria, frente a 21,3% en el resto"></button>
+        <figcaption><strong>Un visor en Power BI que explica cada cifra</strong>Compara los hogares que reportan víctimas con el resto de la ciudad, por localidad y tema, y solo publica datos con precisión suficiente.</figcaption></figure>
+      <figure class="g5"><button type="button" class="pantalla" data-ver="pbi-localidades" aria-label="Ampliar imagen. Página de localidades del visor, con barras ordenadas y mapa de Bogotá"><img src="obra/pbi-localidades.jpg" width="982" height="745" alt="Página de localidades del visor, con barras ordenadas y mapa de Bogotá" loading="lazy"></button>
+        <figcaption><strong>Territorio, en la misma lectura</strong>El título se recalcula con los filtros y dice el resultado.</figcaption></figure>
+      <figure class="g4"><button type="button" class="pantalla vertical" data-ver="carrusel-1" aria-label="Ampliar imagen. Lámina de carrusel: en 2025 el empleo de las víctimas subió 5,9 puntos"><img src="obra/carrusel-1.jpg" width="900" height="1125" alt="Lámina de carrusel: en 2025 el empleo de las víctimas subió 5,9 puntos" loading="lazy"></button></figure>
+      <figure class="g4"><button type="button" class="pantalla vertical" data-ver="carrusel-2" aria-label="Ampliar imagen. Lámina de carrusel: menos mujeres víctimas tienen empleo, 65,1% frente a 79,3% de los hombres"><img src="obra/carrusel-2.jpg" width="900" height="1125" alt="Lámina de carrusel: menos mujeres víctimas tienen empleo, 65,1% frente a 79,3% de los hombres" loading="lazy"></button></figure>
+      <figure class="g4"><button type="button" class="pantalla vertical" data-ver="carrusel-3" aria-label="Ampliar imagen. Lámina de carrusel: en el mismo tipo de trabajo las víctimas ganan menos"><img src="obra/carrusel-3.jpg" width="900" height="1125" alt="Lámina de carrusel: en el mismo tipo de trabajo las víctimas ganan menos" loading="lazy"></button></figure>
+      <p class="g12 pie"><strong>Mercado laboral contado en láminas</strong>Un carrusel que traduce las estimaciones de encuesta a frases que cualquiera entiende y aclara cuándo una diferencia no supera el margen de error.</p>
+      <figure class="g6"><button type="button" class="pantalla" data-ver="pobreza" aria-label="Ampliar imagen. Lámina de presentación: la pobreza monetaria de las víctimas cae 42% desde 2021"><img src="obra/pobreza.jpg" width="1400" height="788" alt="Lámina de presentación: la pobreza monetaria de las víctimas cae 42% desde 2021" loading="lazy"></button>
+        <figcaption><strong>Presentación de resultados</strong>El título da la conclusión y la gráfica la sostiene.</figcaption></figure>
+      <figure class="g6"><button type="button" class="pantalla" data-ver="kobo-1" aria-label="Ampliar imagen. Lámina de capacitación para encuestadores sobre cómo calcular cuánto pesa el arriendo en el gasto"><img src="obra/kobo-1.jpg" width="1400" height="788" alt="Lámina de capacitación para encuestadores sobre cómo calcular cuánto pesa el arriendo en el gasto" loading="lazy"></button>
+        <figcaption><strong>Capacitación de encuestadores</strong>La calidad del dato se cuida desde la entrevista, con ejemplos y verificaciones en KoboToolbox.</figcaption></figure>
+      <figure class="g6"><button type="button" class="pantalla" data-ver="operativo-tiempo" aria-label="Ampliar imagen. Lámina del operativo de línea base: la entrevista dura unos 32 minutos y el módulo de gastos es el más largo, con 7,4 minutos"><img src="obra/operativo-tiempo.jpg" width="1400" height="788" alt="Lámina del operativo de línea base: la entrevista dura unos 32 minutos y el módulo de gastos es el más largo, con 7,4 minutos" loading="lazy"></button>
+        <figcaption><strong>Cuánto dura una entrevista</strong>El tiempo esperado de cada módulo define los turnos y lo que se avisa en la llamada.</figcaption></figure>
+      <figure class="g6"><button type="button" class="pantalla" data-ver="operativo-calendario" aria-label="Ampliar imagen. Lámina del operativo de línea base: calendario de doce días con las citas el día 6 y el cierre el día 10"><img src="obra/operativo-calendario.jpg" width="1400" height="788" alt="Lámina del operativo de línea base: calendario de doce días con las citas el día 6 y el cierre el día 10" loading="lazy"></button>
+        <figcaption><strong>Un operativo con calendario y equipo</strong>Cada día tiene una tarea y un número de personas, desde reservar salas hasta revisar la calidad.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="acto" id="dane" data-ent="dane" data-escena="cruce" data-nota="Composición ilustrativa: dos sistemas frente a frente; en color, lo que no coincide">
+  <div class="marco"><article class="lado tarjeta vidrio" data-lente>
+    <p class="rotulo">Ene. – dic. 2026 · Economista</p>
+    <h2><span class="clave">DANE</span>, Censos y Demografía</h2>
+    <dl class="hilo">
+      <div><dt>Pregunta</dt><dd>¿En qué va la ejecución del presupuesto y qué reportes están por vencer?</dd></div>
+      <div><dt>Datos</dt><dd>Registros de los sistemas SIIF y SGPI, y la base de talento humano del Censo Económico 2024.</dd></div>
+      <div><dt>Análisis</dt><dd>Conciliación presupuestal automatizada en Python con Polars.</dd></div>
+      <div><dt>Para decidir</dt><dd>Tableros de seguimiento presupuestal y contractual, y un visor con semáforo de alertas para 41 reportes.</dd></div>
+    </dl>
+    <figure><button type="button" class="pantalla" data-ver="dane-reportes" aria-label="Ampliar imagen. Visor de seguimiento de reportes: 1 vencido, 2 por vencer, 5 en plazo, 25 entregados y 8 sin programar"><img src="obra/dane-reportes.jpg" width="1264" height="548" alt="Visor de seguimiento de reportes: 1 vencido, 2 por vencer, 5 en plazo, 25 entregados y 8 sin programar" loading="lazy"></button></figure>
+    <p class="fuente">Fuente: Visor de Seguimiento de Reportes, DANE–DCD, corte del 2 de junio de 2026.</p>
+  </article></div>
+</section>
+
+<section class="acto ancho" id="dane-obra" data-ent="dane" data-escena="fondo">
+  <div class="marco">
+    <div class="cabeza"><p class="rotulo">DANE · Trabajo realizado</p>
+    <h2>Un censo explicado para que <span class="clave">se pueda decidir</span></h2></div>
+    <div class="galeria">
+      <figure class="g12 doblada"><button type="button" class="pantalla" data-ver="censo-piloto" aria-label="Ampliar imagen. Lámina sobre el piloto en Uribia: el 77% del territorio queda a más de 4 horas de la sede operativa, según un modelo ilustrativo"><img src="obra/censo-piloto.jpg" width="1400" height="788" alt="Lámina sobre el piloto en Uribia: el 77% del territorio queda a más de 4 horas de la sede operativa, según un modelo ilustrativo" loading="lazy"></button>
+        <figcaption><strong>Cuánto se tarda en llegar a cada ranchería</strong>Un modelo ilustrativo de tiempos de viaje ayuda a definir equipos, días y rutas antes de salir a campo.</figcaption></figure>
+      <figure class="g6"><button type="button" class="pantalla" data-ver="censo-vigencia" aria-label="Ampliar imagen. Lámina de inversión del censo 2029 por año: 2029 concentra el 80,9% de 1,33 billones de pesos de 2025"><img src="obra/censo-vigencia.jpg" width="1400" height="788" alt="Lámina de inversión del censo 2029 por año: 2029 concentra el 80,9% de 1,33 billones de pesos de 2025" loading="lazy"></button>
+        <figcaption><strong>Cuánto cuesta y cuándo</strong>Una sola gráfica muestra que 2029 concentra el 80,9% de la inversión estimada.</figcaption></figure>
+      <figure class="g6"><button type="button" class="pantalla" data-ver="censo-componentes" aria-label="Ampliar imagen. Lámina de componentes de la inversión: el personal de campo pesa 37,8% y el transporte 18,1%"><img src="obra/censo-componentes.jpg" width="1400" height="788" alt="Lámina de componentes de la inversión: el personal de campo pesa 37,8% y el transporte 18,1%" loading="lazy"></button>
+        <figcaption><strong>En qué se invierte</strong>El tamaño de cada bloque deja ver el peso del personal de campo y del transporte.</figcaption></figure>
+      <figure class="g12 doblada"><button type="button" class="pantalla" data-ver="dane-secop" aria-label="Ampliar imagen. Tablero en Power BI del cierre de contratos en SECOP: de 78 contratos de la vigencia 2024, 39 están cerrados, 37 pendientes y 2 sin estado"><img src="obra/dane-secop.jpg" width="1407" height="512" alt="Tablero en Power BI del cierre de contratos en SECOP: de 78 contratos de la vigencia 2024, 39 están cerrados, 37 pendientes y 2 sin estado" loading="lazy"></button>
+        <figcaption><strong>Qué contratos faltan por cerrar</strong>Un tablero en Power BI que responde primero cuántos contratos siguen pendientes en SECOP y permite filtrar por estado, vigencia y responsable.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="acto" id="ambiente" data-ent="ambiente" data-escena="agua" data-nota="Composición ilustrativa: una señal que se propaga por el sector">
+  <div class="marco"><article class="lado tarjeta vidrio" data-lente>
+    <p class="rotulo">Ene. – oct. 2026 · Economista</p>
+    <h2>Ministerio de <span class="clave">Ambiente</span> y Desarrollo Sostenible</h2>
+    <dl class="hilo">
+      <div><dt>Pregunta</dt><dd>¿Qué pasa en cada sector si cambia la tasa por utilización de aguas?</dd></div>
+      <div><dt>Análisis</dt><dd>Simulaciones por sector, escenarios y análisis de sensibilidad, para ver qué tanto depende el resultado de cada supuesto.</dd></div>
+      <div><dt>También</dt><dd>El diseño de la evaluación de impacto de los créditos de Finagro en la Amazonia, con datos de panel y diferencias en diferencias.</dd></div>
+      <div><dt>Para decidir</dt><dd>Una calculadora por municipio y uso del agua, escenarios comparables y un documento breve de política.</dd></div>
+    </dl>
+    <figure><button type="button" class="pantalla" data-ver="tua" aria-label="Ampliar imagen. Calculadora de la Tasa por Utilización de Agua: ejemplo de uso agropecuario en Villavicencio con un monto anual de 446.443 pesos y el detalle del cálculo"><img src="obra/tua.jpg" width="1080" height="718" alt="Calculadora de la Tasa por Utilización de Agua: ejemplo de uso agropecuario en Villavicencio con un monto anual de 446.443 pesos y el detalle del cálculo" loading="lazy"></button></figure>
+    <p class="fuente">Fuente: calculadora TUA, Ministerio de Ambiente, 2026. Ejemplo con datos supuestos.</p>
+  </article></div>
+</section>
+
+<section class="acto" id="igualdad" data-ent="igualdad" data-escena="focal" data-nota="Composición ilustrativa: un grupo priorizado dentro del total">
+  <div class="marco"><article class="lado tarjeta vidrio" data-lente>
+    <p class="rotulo">2024 – 2026 · Profesional especializado</p>
+    <h2>Ministerio de <span class="clave">Igualdad</span> y Equidad</h2>
+    <dl class="hilo">
+      <div><dt>Pregunta</dt><dd>¿Quién debe recibir un programa y cómo se verifica con los registros que ya existen?</dd></div>
+      <div><dt>Datos</dt><dd>Sisbén, Registro Social de Hogares y Registro Nacional de Personas Cuidadoras.</dd></div>
+      <div><dt>Análisis</dt><dd>Esquemas automatizados de verificación y cruce entre registros.</dd></div>
+      <div><dt>Para decidir</dt><dd>Reglas de focalización y la coordinación de la Ficha Sisbén para personas en situación de calle.</dd></div>
+    </dl>
+    <p class="chips"><span>Interoperabilidad</span><span>Registros administrativos</span><span>Focalización</span></p>
+  </article></div>
+</section>
+
+<section class="acto" id="aeronautica" data-ent="aero" data-escena="alerta" data-nota="Composición ilustrativa: seis indicadores; en color, el que se sale de lo habitual">
+  <div class="marco"><article class="lado tarjeta vidrio" data-lente>
+    <p class="rotulo">2023 – 2024 · Oficina de Analítica</p>
+    <h2><span class="clave">Aeronáutica Civil</span> de Colombia</h2>
+    <dl class="hilo">
+      <div><dt>Pregunta</dt><dd>¿Qué aerolínea muestra señales de riesgo financiero y hay que mirar primero?</dd></div>
+      <div><dt>Datos</dt><dd>Información financiera de las empresas del sector y referentes de OACI y EASA.</dd></div>
+      <div><dt>Análisis</dt><dd>Un puntaje con seis indicadores críticos, calibrado por percentiles, que codiseñé.</dd></div>
+      <div><dt>Para decidir</dt><dd>Una alerta temprana para la supervisión y una herramienta para seguir todo el ciclo del presupuesto.</dd></div>
+    </dl>
+    <p class="chips"><span>Alertas tempranas</span><span>Análisis financiero</span><span>Indicadores</span></p>
+  </article></div>
+</section>
+
+<section class="acto" id="educacion" data-ent="coalicion" data-escena="avance" data-nota="Composición ilustrativa: avance por tramos hacia una meta">
+  <div class="marco"><article class="lado tarjeta vidrio" data-lente>
+    <p class="rotulo">2018 – 2020 y 2022 – 2023 · Economista</p>
+    <h2>Coalición Colombiana por el Derecho a la <span class="clave">Educación</span></h2>
+    <dl class="hilo">
+      <div><dt>Pregunta</dt><dd>¿Cumple Colombia lo que prometió en educación?</dd></div>
+      <div><dt>Análisis</dt><dd>Investigación nacional sobre el Objetivo de Desarrollo Sostenible 4 e informes sobre la financiación de la educación básica y media.</dd></div>
+      <div><dt>Para decidir</dt><dd>Un sitio público de monitoreo que reúne visor, recursos y compromisos.</dd></div>
+    </dl>
+    <p class="acciones"><a class="boton claro" href="https://juliumalan.wixsite.com/cme---clade" target="_blank" rel="noopener">Ver el sitio del ODS 4</a></p>
+  </article></div>
+</section>
+
+<section class="acto" id="paquirri" data-ent="paquirri" data-escena="empresa" data-nota="Composición ilustrativa: un ciclo de caja con un punto que pide atención">
+  <div class="marco"><article class="lado tarjeta vidrio" data-lente>
+    <p class="rotulo">2020 – 2022 · Analista financiero</p>
+    <h2>Producciones <span class="clave">Paquirri</span> S.A.S.</h2>
+    <dl class="hilo">
+      <div><dt>Pregunta</dt><dd>¿Dónde están los riesgos y las oportunidades de una empresa en marcha?</dd></div>
+      <div><dt>Análisis</dt><dd>Diagnósticos financieros con la información de la operación.</dd></div>
+      <div><dt>Para decidir</dt><dd>Los ajustes que necesitaba la empresa y estrategias con criterios de viabilidad.</dd></div>
+    </dl>
+    <p class="chips"><span>Diagnóstico financiero</span><span>Sector privado</span></p>
+  </article></div>
+</section>
+
+<section class="acto ancho" id="aporte" data-escena="fondo">
+  <div class="marco">
+    <div class="cabeza"><p class="rotulo">Qué aporto a un equipo</p>
+    <h2>Acompaño <span class="clave">el dato</span> desde que se recoge hasta que alguien decide</h2></div>
+    <ol class="aporte">
+      <li class="tarjeta vidrio" data-lente><h3>Recolectar</h3><p>Defino qué hace falta, de qué fuente sale y con qué calidad llega.</p><p class="fuente">KoboToolbox, registros administrativos, catálogos de fuentes</p></li>
+      <li class="tarjeta vidrio" data-lente><h3>Depurar</h3><p>Consolido, cruzo y valido las bases antes de calcular cualquier cifra.</p><p class="fuente">SQL, Power Query, Python con Polars, Excel avanzado</p></li>
+      <li class="tarjeta vidrio" data-lente><h3>Analizar</h3><p>Construyo indicadores y elijo el método según la pregunta.</p><p class="fuente">Estadística, econometría, análisis financiero</p></li>
+      <li class="tarjeta vidrio" data-lente><h3>Presentar</h3><p>Entrego el hallazgo con su recomendación y con sus límites.</p><p class="fuente">Power BI, QGIS, ArcGIS, informes y presentaciones</p></li>
+    </ol>
+    <div class="doble">
+      <div class="tarjeta oscura"><h3>Inteligencia artificial con criterio</h3><p>Uso Claude para agilizar el análisis, automatizar tareas y preparar reportes, y verifico cada cifra antes de entregarla. Me formé en agentes y en el protocolo MCP, que conecta los modelos con datos y herramientas.</p></div>
+      <div class="tarjeta vidrio" data-lente><h3>Formación</h3>
+        <dl class="estudios">
+          <div><dt>2026–2027</dt><dd>Especialización en Analítica de Datos, CUN (en curso)</dd></div>
+          <div><dt>2019–2020</dt><dd>Especialización en Finanzas, UPTC</dd></div>
+          <div><dt>2013–2018</dt><dd>Economía, Universidad del Magdalena</dd></div>
+          <div><dt>2026</dt><dd>Diplomado en Inteligencia Artificial, CUN; Model Context Protocol y Human-Agent Teams, Anthropic</dd></div>
+          <div><dt>Otros</dt><dd>Microsoft Power BI y ArcGIS Pro (Udemy); Excel aplicado a los negocios (Universidad Austral de Chile)</dd></div>
+        </dl></div>
+    </div>
+  </div>
+</section>
+
+<section class="acto final" id="contacto" data-escena="noche">
+  <div class="marco"><div class="tarjeta vidrio cierre" data-lente>
+    <p class="rotulo">Contacto</p>
+    <h2>¿<span class="clave">Qué decisión</span> tiene pendiente su equipo?</h2>
+    <p>Estoy en Bogotá y puedo contarle en detalle cómo hice cualquiera de estos trabajos.</p>
+    <ul class="contacto">
+      <li><span class="rotulo">LinkedIn</span><a href="https://www.linkedin.com/in/juli%C3%A1n-camilo-uma%C3%B1a-lancheros/" target="_blank" rel="noopener">Julián Camilo Umaña Lancheros</a></li>
+    </ul>
+    
+    <p class="fuente">Las cifras sin otra fuente provienen de mi hoja de vida. Los visores y las láminas pertenecen a las entidades para las que se hicieron.</p>
+  </div></div>
+</section>
+</main>
+
+<p class="leyenda vidrio" id="leyenda" aria-hidden="true"></p>
+
+<dialog id="visor" aria-label="Trabajo ampliado">
+  <button type="button" class="cerrar" aria-label="Cerrar">×</button>
+  <figure><img alt="Trabajo ampliado"><figcaption></figcaption></figure>
+  <div class="pasar"><button type="button" class="boton claro" data-ir="-1">Anterior</button><span></span><button type="button" class="boton claro" data-ir="1">Siguiente</button></div>
+</dialog>
+
+<script src="mapa-datos.js"></script>
+<script src="escena.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
