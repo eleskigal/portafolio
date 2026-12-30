@@ -132,8 +132,8 @@ const ac = e => getComputedStyle(e).getPropertyValue('--ac').trim(), hitos = $$(
     'operativo-calendario': 'Operativo de la línea base del piloto de apoyo al arrendamiento, Observatorio Distrital de Víctimas, 2026. Propuesta de calendario.',
     'dane-reportes': 'Visor de Seguimiento de Reportes, Dirección de Censos y Demografía del DANE, corte del 2 de junio de 2026.',
     'censo-piloto': 'Presentación del Censo Nacional de Población y Vivienda 2029, DANE, 2026. Modelo ilustrativo de tiempos de viaje con velocidades supuestas; límites del MGN 2018.',
-    'censo-vigencia': 'Presentación del Censo Nacional de Población y Vivienda 2029, DANE, 2026. Estimación en miles de millones de pesos constantes de 2025.',
-    'censo-componentes': 'Presentación del Censo Nacional de Población y Vivienda 2029, DANE, 2026. Distribución porcentual de la inversión estimada, 1,33 billones de pesos de 2025.',
+    'censo-inversion': 'Presentación del Censo Nacional de Población y Vivienda 2029, DANE, 2026. Cifras ocultas por reserva.',
+    'censo-bloques': 'Presentación del Censo Nacional de Población y Vivienda 2029, DANE, 2026. Cifras ocultas por reserva.',
     'dane-secop': 'Tablero en Power BI del cierre de contratos en SECOP, Dirección de Censos y Demografía del DANE. Vigencia 2024, 78 contratos; datos de la última actualización del tablero.',
     tua: 'Calculadora de la Tasa por Utilización de Agua, Ministerio de Ambiente y Desarrollo Sostenible, 2026. Ejemplo con datos supuestos; no es una liquidación oficial.'
   };
