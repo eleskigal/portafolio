@@ -1,7 +1,7 @@
 // Escena WebGL2 sin librerías. Cada una de las 1.109 piezas es un sector catastral de Bogotá
 // que se reorganiza según el momento del relato.
 window.crearEscena = lienzo => {
-  const gl = lienzo.getContext('webgl2', { antialias: true, alpha: false });
+  const gl = lienzo.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'low-power' }), movil = matchMedia('(pointer:coarse),(max-width:1000px)').matches;
   if (!gl) return null;
   const { caja, s } = window.MAPA, N = s.length;
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -64,7 +64,7 @@ window.crearEscena = lienzo => {
   uniform sampler2DShadow Z; uniform vec3 fondo, ojo; uniform float sombra, noche, bruma, escala;
   void main(){ if(sombra>.5){ o=vec4(1); return; }
     vec3 m=normalize(n);
-    vec3 q=l.xyz*.5+.5; float s=0.; float abre=suelo>.5?.0022:.0009; for(int i=-2;i<3;i++) for(int j=-2;j<3;j++) s+=texture(Z,vec3(q.xy+vec2(i,j)*abre,q.z-.0028)); s/=25.;
+    vec3 q=l.xyz*.5+.5; float s=0.; float abre=(suelo>.5?.0044:.0018)/float(${movil ? 1 : 2}); for(int i=-${movil ? 1 : 2};i<=${movil ? 1 : 2};i++) for(int j=-${movil ? 1 : 2};j<=${movil ? 1 : 2};j++) s+=texture(Z,vec3(q.xy+vec2(i,j)*abre,q.z-.0028)); s/=${movil ? '9.' : '25.'};
     if(any(greaterThan(abs(l.xy),vec2(1)))) s=1.;
     vec3 L=normalize(vec3(-.55,1.,.42)), ver=normalize(ojo-w); float d=max(dot(m,L),0.);
     vec3 r; if(suelo>.5) r=fondo*mix(mix(.92,.74,noche),1.,s);
@@ -85,7 +85,7 @@ window.crearEscena = lienzo => {
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 32, 0);
   gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 32, 16);
   const tex = (w, h, i, f, t, d, fil) => { const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, i, w, h, 0, f, t, d); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, fil); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); return x; };
-  const act = new Float32Array(N * 12), SM = 2048;
+  const act = new Float32Array(N * 12), SM = movil ? 1024 : 2048;
   gl.activeTexture(gl.TEXTURE1); const tz = tex(SM, SM, gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE);
   gl.activeTexture(gl.TEXTURE0); const te = tex(N, 3, gl.RGBA32F, gl.RGBA, gl.FLOAT, act, gl.NEAREST);
@@ -120,27 +120,118 @@ window.crearEscena = lienzo => {
   const tono = d => d === 1 ? ambar : tonos[d - 1], UNO = s.findIndex(x => x[3][1] === 1);
   const CAMBIO = 499;
   let etapa = 0;
+
+  /* ---------- Figuras: cada entidad se arma con la historia que cuenta ----------
+     pon coloca una columna (casilla x, z; alto y base en ladrillos); cubo, un ladrillo de un volumen macizo.
+     Lo que queda encerrado no se dibuja y las piezas que sobran esperan bajo el piso. */
+  const fijo = h => Object.assign(hex(h), { fijo: 1 });
+  const K = { agua: fijo('#3b8dc6'), claro: fijo('#6bb3de'), arena: fijo('#e3cf9f'), hoja: fijo('#3f9a5c'), hoja2: fijo('#2f7f4b'), tronco: fijo('#8a6647'), vela: fijo('#fffaf0'), vidrio: fijo('#5b7894'), pista: fijo('#5a6270') };
+  const PLACA = 1 / 3, listas = {};
+  const figura = (t, f) => {
+    const q = [], v = new Map(), pon = (x, z, n, c, y = 0, m = 0, g = 1) => q.push([x, z, n, c, y, m, g]), cubo = (x, y, z, c) => v.set([x, y, z].join(), [x, y, z, c]);
+    f(pon, cubo);
+    v.forEach(([x, y, z, c]) => { if (![[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].every(d => v.has([x + d[0], y + d[1], z + d[2]].join()))) pon(x, z, 1, c, y + PLACA); });
+    if (q.length > N) console.warn('Figura con piezas de más:', q.length); return { t, q };
+  };
+  const arbol = (pon, x, z, y, grande) => { const h = azar(x * 7 + z, 5) > .5 ? K.hoja : K.hoja2; pon(x, z, 1, K.tronco, y); if (grande) { for (const [a, b] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) pon(x + a, z + b, 1, h, y + 1); pon(x, z, 1, h, y + 2); } else pon(x, z, 1.67, h, y + 1, 0, 1.15); };
+  const FIG = {
+    // Ambiente: el agua baja de la montaña, llena el lago y sigue su curso
+    agua: () => figura(.1, pon => {
+      const arboles = [];
+      for (let x = -15; x < 15; x++) for (let z = -15; z < 15; z++) {
+        const a = Math.atan2(z - 3, x - 1), d = Math.hypot((x - 1) * .86, z - 3) / (8 + 1.3 * Math.sin(2 * a + .6) + .8 * Math.sin(3 * a));
+        const m = 8 * Math.exp(-((x + 9) ** 2 + (z + 12) ** 2) / 34) + 5.5 * Math.exp(-((x - 8) ** 2 + (z + 14) ** 2) / 26);
+        const baja = z < -2 && Math.abs(x - (-6 + (z + 15) * .42 + Math.sin(z * .7))) < 1.1, sale = z > 7 && Math.abs(x - (6 + (z - 8) * .5)) < 1.2;
+        if (d < 1 || baja || sale) { pon(x, z, baja && d >= 1 ? Math.max(.67, Math.round(m * .7)) : .67, d < .55 ? K.agua : azar(x * 31 + z, 9) > .35 ? K.agua : K.claro, 0, 1); continue; }
+        const h = 1 + Math.round(m), costa = d < 1.16 && m < 1;
+        pon(x, z, costa ? .67 : h, costa ? K.arena : m > 5 ? K.vela : m > 2.6 ? gris : azar(x * 17 + z, 4) > .45 ? 'a' : K.hoja);
+        if (!costa && m < 1.6 && d > 1.32 && Math.max(Math.abs(x + .5), Math.abs(z + .5)) < 14 && arboles.length < 24 && azar(x * 13 + z * 5, 6) > .5 && arboles.every(o => Math.hypot(o[0] - x, o[1] - z) > 3)) { arboles.push([x, z]); arbol(pon, x, z, h, true); }
+      }
+      for (let x = 0; x < 5; x++) for (let z = 3; z < 5; z++) if (x || z === 3) pon(x, z, .67, K.tronco, .9, 2);
+      pon(2, 3, 4, K.tronco, 1.57, 2, .5); pon(3, 3, 2.67, K.vela, 2, 2); pon(4, 3, 1.33, K.vela, 2, 2);
+    }),
+    // Víctimas: un barrio en ladera, porque detrás de cada registro hay un hogar
+    barrio: () => figura(.105, pon => {
+      for (let x = -14; x < 14; x++) for (let z = -13; z < 11; z++) {
+        const hx = (x + 14) % 6, hz = (z + 13) % 5, fila = Math.floor((z + 13) / 5), nivel = (4 - fila) * .67 + PLACA, casa = hx < 4 && hz < 3, cual = Math.floor((x + 14) / 6) + fila * 5;
+        if (!casa) { pon(x, z, nivel, hz > 2 ? tonos[5] : tonos[7]); if (hx === 4 && hz === 2 && cual % 2) arbol(pon, x, z, nivel); continue; }
+        const muro = hz === 1 ? 3 : 2, hueco = hz === 2 && (hx === 1 || hx === 3);
+        if (hueco) { pon(x, z, nivel, tonos[7]); pon(x, z, 1, hx === 1 ? K.tronco : K.vidrio, nivel); pon(x, z, 1, K.vela, nivel + 1); } else pon(x, z, nivel + muro, K.vela);
+        pon(x, z, PLACA, cual % 3 ? 'a' : fijo('#d98f1f'), nivel + muro);
+      }
+    }),
+    // DANE: un calendario de 41 casillas, una por reporte del visor
+    calendario: () => figura(.092, (pon, cubo) => {
+      for (let x = -17; x < 18; x++) for (let z = -5; z < 7; z++) pon(x, z, PLACA, tonos[6]);
+      for (let x = 0; x < 29; x++) for (let y = 0; y < 23; y++) {
+        const c = Math.floor((x - 1) / 4), f = Math.floor((y - 1) / 3), k = (5 - f) * 7 + c, dia = x > 0 && x < 28 && y > 0 && y < 18 && (x - 1) % 4 < 3 && (y - 1) % 3 < 2 && k < 41;
+        cubo(x - 14, y, 0, y > 18 ? 'a' : dia ? [3, 10, 18, 25, 33].includes(k) ? 'a' : tonos[4] : K.vela);
+      }
+      for (const x of [-10, -4, 4, 10]) pon(x, 0, 2, azul, 23 + PLACA);
+    }),
+    // Igualdad: personas, y entre ellas las que un programa debe reconocer
+    personas: () => figura(.112, pon => {
+      for (let x = -15; x < 15; x++) for (let z = -10; z < 10; z++) pon(x, z, PLACA, tonos[7]);
+      for (let c = 0; c < 10; c++) for (let f = 0; f < 9; f++) {
+        const si = [4, 12, 17, 25, 31, 38, 43, 46, 54, 59, 65, 70, 78, 82, 87].includes(f * 10 + c), x = -15 + c * 3 + (f % 2), z = -9 + f * 2, h = azar(f * 10 + c, 3) > .75 ? .67 : 1, t = si ? 'a' : tonos[3 + Math.floor(azar(f * 10 + c, 8) * 3)];
+        for (const k of [0, 1]) { pon(x + k, z, h, si ? marino : azul, PLACA); pon(x + k, z, 1.33, t, PLACA + h); }
+        pon(x + .5, z, .67, si ? K.arena : tonos[7], PLACA + h + 1.33, 0, 1.1);
+      }
+    }),
+    // Aeronáutica: un avión que despega y los demás en la pista
+    avion: () => figura(.105, (pon, cubo) => {
+      for (let x = -20; x < 20; x++) for (let z = -8; z < 8; z++) pon(x, z, PLACA, Math.abs(z + .5) < 1 && (x + 20) % 6 < 3 ? K.vela : Math.abs(z + .5) > 7 ? K.vela : K.pista);
+      const Y = 6;
+      for (let x = -12; x < 13; x++) for (let z = -1; z < 2; z++) for (let y = 0; y < 3; y++) { const punta = x > 11 || x < -10; if (punta && (z || y === (x > 0 ? 2 : 0))) continue; cubo(x, Y + y, z, y === 1 && z && x > -9 && x < 10 && x % 2 === 0 ? K.vidrio : x > 9 && y === 2 ? K.vidrio : y ? 'a' : K.vela); }
+      for (const l of [-1, 1]) {
+        for (let k = 2; k < 12; k++) { const x0 = Math.round(4 - k * .75), c = k < 5 ? 5 : k < 9 ? 4 : 3; for (let j = 0; j < c; j++) cubo(x0 - j, Y, l * k, k > 10 ? 'a' : gris); }
+        for (let k = 2; k < 6; k++) for (let j = 0; j < 2; j++) cubo(-9 - Math.floor(k / 2) - j + 1, Y + 1, l * k, gris);
+        for (let j = 0; j < 3; j++) cubo(2 - j, Y - 1, l * 5, azul);
+      }
+      for (let y = 3; y < 7; y++) for (let j = 0; j < 3; j++) cubo(-8 - Math.floor(y / 1.6) - j + 2, Y + y, 0, 'a');
+      // Torre de control: la supervisión que alcanza a ver la señal
+      for (let x = 0; x < 5; x++) for (let z = 0; z < 5; z++) { const eje = x > 0 && x < 4 && z > 0 && z < 4; for (let y = 0; y < 14; y++) if (y > 9 || eje) cubo(x + 13, y, z - 8, y === 11 || y === 12 ? K.vidrio : y === 13 ? 'a' : y === 10 ? gris : K.vela); }
+    }),
+    // Educación: libros que sostienen un birrete
+    libros: () => figura(.112, (pon, cubo) => {
+      const libro = (y, w, d, dx, dz, col) => { for (let x = 0; x < w; x++) for (let z = 0; z < d; z++) for (let k = 0; k < 4; k++) { const tapa = k === 0 || k === 3, lomo = z === d - 1; if (!tapa && !lomo && (x === 0 || x === w - 1 || z === 0)) continue; cubo(x - (w >> 1) + dx, y + k, z - (d >> 1) + dz, tapa || lomo ? col : K.vela); } };
+      libro(0, 18, 13, 0, 0, 'a'); libro(4, 16, 11, 1, 0, azul);
+      for (let x = -4; x < 5; x++) for (let z = -4; z < 5; z++) for (let y = 8; y < 10; y++) if (Math.hypot(x, z) < 4.7) cubo(x + 1, y, z, marino);
+      for (let x = -7; x < 8; x++) for (let z = -7; z < 8; z++) if (Math.abs(x) < 7 && Math.abs(z) < 7) cubo(x + 1, 10, z, marino);
+      pon(1, 0, .67, 'a', 11 + PLACA); for (let k = 1; k < 7; k++) pon(1 + k, k, PLACA, 'a', 11 + PLACA); pon(8, 6, 3.33, 'a', 8.33, 0, .8); pon(8, 6, 1, K.arena, 7.33, 0, 1.1);
+    }),
+    // Paquirri: un negocio en marcha, visto por dentro de sus cuentas
+    tienda: () => figura(.115, (pon, cubo) => {
+      for (let x = -12; x < 12; x++) for (let z = -7; z < 9; z++) pon(x, z, PLACA, z > 5 ? tonos[4] : tonos[7]);
+      for (let x = -8; x < 9; x++) for (let z = -5; z < 5; z++) for (let y = 0; y < 8; y++) {
+        const muro = x === -8 || x === 8 || z === -5 || z === 4; if (!muro && y !== 7) continue;
+        const frente = z === 4, puerta = frente && x > -2 && x < 2 && y < 5, vitrina = frente && !puerta && Math.abs(x) > 2 && Math.abs(x) < 7 && y > 0 && y < 4, lado = Math.abs(x) === 8 && y > 2 && y < 5 && (z === -2 || z === 1);
+        cubo(x, y, z, puerta ? (x === 1 && y === 2 ? K.arena : K.tronco) : vitrina || lado ? K.vidrio : y === 7 ? tonos[4] : K.vela);
+      }
+      for (let x = -8; x < 9; x++) for (let k = 0; k < 3; k++) pon(x, 5 + k, .67, (x + 8) % 4 < 2 ? 'a' : K.vela, 5.67 - k * .5);
+      for (let x = -5; x < 6; x++) for (let y = 8; y < 10; y++) cubo(x, y, 4, Math.abs(x) < 5 && y === 9 && x % 2 === 0 ? K.vela : 'a');
+      for (const [x, z] of [[-11, 5], [10, 5], [-11, -5], [10, -5]]) arbol(pon, x, z, PLACA, true);
+    })
+  };
+  const lista = n => listas[n] ||= FIG[n]();
+  const dibujar = n => i => { const { t, q } = lista(n), o = q[pos[i]], b = 2.4 * t; if (!o) return P((azar(i, 1) - .5) * 4, (azar(i, 2) - .5) * 4, .1, t * .9, piedra, -2);
+    const [x, z, h, c, y, , g] = o, r = P((x + .5) * 2 * t, (z + .5) * 2 * t, .1, t * .985 * g, c === 'a' ? ambar : c, y * b); r[2] = h * b; return r; };
+
   const F = {
-    portada: i => { const f = Math.max(0, -piezas[i].z / 5 + .02 + piezas[i].x * .1), y = f > 0 ? Math.pow(f, 1.5) * (1 + 3.6 * azar(i, 1)) : 0; return P(piezas[i].x + y * .35 * (azar(i, 2) - .3), piezas[i].z, alto(i, 0), LM, dec(i, 0) < 4 ? (paleta.length ? paleta[Math.floor(azar(i, 21) * paleta.length)] : ambar) : tonos[dec(i, 0) - 1], y, y * .3 * (azar(i, 4) - .5)); },
+    ...Object.fromEntries(Object.keys(FIG).map(n => [n, dibujar(n)])),
+    portada: i => { const f = Math.max(0, -piezas[i].z / 5 + .02 + piezas[i].x * .1), y = f > 0 ? Math.pow(f, 1.5) * (1 + 3.6 * azar(i, 1)) : 0; return P(piezas[i].x, piezas[i].z, alto(i, 0), LM, dec(i, 0) < 4 ? (paleta.length ? paleta[Math.floor(azar(i, 21) * paleta.length)] : ambar) : tonos[dec(i, 0) - 1], y); },
     pregunta: mapa(i => i === UNO ? 1.1 : .05, i => i === UNO ? ambar : piedra),
     datos: i => P((azar(i, 1) - .5) * 7.4, (azar(i, 2) - .5) * 7.4, .1 + azar(i, 5) * .22, .1, i % 14 ? [piedra, gris, tonos[1], azul][Math.floor(azar(i, 6) * 4)] : ambar, .1 + azar(i, 3) * 4.2, (azar(i, 7) - .5) * 5),
     depurar: i => { const p = reja(pos[i], 37, N, .19); return P(p[0], p[1], .09, .0935, [tonos[1], tonos[5], piedra][Math.floor(pos[i] / 370)] || piedra); },
     medir: mapa(i => alto(i, etapa) * 1.25, i => { const v = Math.max(0, Math.min(1, (nota(i, etapa) - 15) / 60)); return piedra.map((c, k) => c + (azul[k] - c) * v); }),
     hallazgo: i => { const k = pos[i], a = k < CAMBIO, p = a ? reja(k, 20, CAMBIO, .17, -1.95) : reja(k - CAMBIO, 20, N - CAMBIO, .17, 1.95); return P(p[0], p[1], a ? .6 : .07, .0835, a ? ambar : piedra); },
     decidir: mapa(i => alto(i, etapa), i => tono(dec(i, etapa))),
-    registros: i => { const k = pos[i], c = Math.floor(k / 225), p = reja(k % 225, 15, 225, .27); return P(p[0], p[1], .3, .133, c === 4 ? ambar : c % 2 ? piedra : tonos[2], c * .62); },
-    cruce: i => { const k = pos[i], l = k % 2, m = Math.floor(k / 2), p = reja(m, 22, 555, .165, l ? 2.05 : -2.05), h = .12 + azar(m, 9) * .75, no = azar(m, 8) > .9; return P(l ? p[0] : 2 * -2.05 - p[0], p[1], h, .081, no ? ambar : l ? tonos[2] : piedra); },
-    agua: i => { const p = reja(pos[i], 34, N, .2); return P(p[0], p[1], .45, .0985, tonos[2]); },
-    focal: i => { const k = pos[i], c = k < 110, q = disco[c ? k : k + 96], r = Math.hypot(...q) * .185; return P(q[0] * .185, q[1] * .185, c ? 1.1 : .4 - r * .08, .091, c ? ambar : tonos[2 + Math.min(7, Math.floor(r * 1.7))]); },
-    alerta: i => { const k = pos[i], b = k % 6, m = Math.floor(k / 6), q = [m % 14 - 6.5, Math.floor(m / 14) - 6.5], borde = Math.max(Math.abs(q[0]), Math.abs(q[1])) / 7, nivel = [.6, .9, .5, 1.6, .7, .85][b]; return P((b % 3 - 1) * 2.75 + q[0] * .17, (b < 3 ? -1.4 : 1.4) + q[1] * .17, nivel * (1.12 - borde * .85), .0835, b === 3 ? ambar : tonos[b % 2 ? 3 : 7]); },
-    avance: i => { const k = pos[i], c = k % 37, p = reja(k, 37, N, .185), n = Math.floor(c / 9.25); return P(p[0], p[1], .2 + n * .5, .091, n === 3 ? ambar : [piedra, tonos[6], tonos[3]][n]); },
-    empresa: i => { const k = pos[i], c = k % 37, p = reja(k, 37, N, .185), h = .75 + .4 * Math.sin(c * .42) + c * .02 - .6 * Math.exp(-Math.pow((c - 15) / 4, 2)); return P(p[0], p[1], Math.max(.08, h), .091, Math.abs(c - 15) < 3 ? ambar : c % 2 ? piedra : gris); },
     noche: mapa(i => alto(i, 0), i => dec(i, 0) === 1 ? ambar : marino)
   };
   // Cámara: acimut, elevación, distancia, altura del objetivo, noche, bruma
   const C = {
     portada: [-.5, .62, 19, .6], pregunta: [-.25, .85, 16, 0], datos: [.35, .32, 14.5, 1.7], depurar: [.55, .62, 16, 0], medir: [.75, .6, 17, .2], hallazgo: [.1, .74, 18.5, 0], decidir: [0, 1.12, 17.5, 0],
-    registros: [.7, .42, 12, 1.2], cruce: [.08, .62, 18.5, 0], agua: [.7, .5, 15.5, .2], focal: [.5, .62, 13.5, 0], alerta: [.9, .75, 15.5, .2], avance: [-.6, .5, 15.5, .5], empresa: [-.45, .46, 15.5, .4],
+    barrio: [.55, .6, 15.5, .3], calendario: [.5, .3, 15.5, 2.3], agua: [.45, .72, 16, .1], personas: [.5, .55, 15.5, .2], avion: [.6, .42, 17, 1.6], libros: [.55, .42, 13.5, 1.3], tienda: [.5, .42, 14, 1],
     fondo: [.3, 1.05, 21, 0, 0, .95], noche: [-.9, .4, 13.5, .3, 1, .93]
   };
   F.fondo = F.decidir;
@@ -151,32 +242,38 @@ window.crearEscena = lienzo => {
   const cam = [...C.portada, 0, 0], punt = [0, 0], pd = [0, 0]; let avance = 0; const velo = [0, 0, 0, 0];
   const calcular = () => { for (let i = 0; i < N; i++) a.set(F[actual](i), i * 12); };
   const cubica = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  let calidad = 1, nitido = false, reposo = false, solo = false, lentos = 0, vistos = 0;
   const medir = () => {
-    dpr = Math.min(devicePixelRatio || 1, 1.75); W = lienzo.clientWidth; H = lienzo.clientHeight;
-    lienzo.width = W * dpr; lienzo.height = H * dpr; pedir();
+    dpr = Math.min(devicePixelRatio || 1, movil ? 1.6 : 1.75) * (nitido ? 1 : calidad); W = lienzo.clientWidth; H = lienzo.clientHeight;
+    const w = Math.round(W * dpr), h = Math.round(H * dpr); if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; } pedir();
   };
   const cuadro = ahora => {
     vivo = false; let sigue = false;
+    // En teléfono, el giro de fondo va a 30 cuadros por segundo para no gastar batería.
+    if (movil && solo && ahora - cuadro.u < 30) { pedir(); return; }
+    // Si el equipo no alcanza, baja la resolución de la escena y no la fluidez.
+    if (!solo && cuadro.u && calidad > .75) { const d = ahora - cuadro.u; if (d < 200) { vistos++; if (d > 27) lentos++; } if (vistos >= 40) { if (lentos > 26) { calidad -= .15; vivo = true; medir(); vivo = false; } vistos = lentos = 0; } }
     const g = Math.min(1, (ahora - t0) / DUR), dt = Math.min(.25, (ahora - (cuadro.u || ahora - 16)) / 1000); cuadro.u = ahora;
+    const mov = actual === 'agua' ? lista('agua').q : null;
     for (let i = 0; i < N; i++) {
       const e = cubica(Math.max(0, Math.min(1, g * 1.45 - ret[i] * .45))), j = i * 12;
       for (let k = 0; k < 12; k++) act[j + k] = de[j + k] + (a[j + k] - de[j + k]) * e;
       act[j + 8] += Math.sin(Math.PI * e) * bote * ret[i] * (g < 1 ? 1 : 0);
       if (ola) { const r = Math.hypot(act[j] - ola.x, act[j + 1] - ola.z), q = (ahora - ola.t) / 1000 * 4.2 - r; if (q > 0 && q < 1.5) act[j + 8] += Math.sin(Math.PI * q / 1.5) * .8 * Math.exp(-r * .3); }
-      if (actual === 'agua') { const x = a[j], z = a[j + 1], o = Math.sin(Math.hypot(x + 1.6, z - .8) * 2.5 - (quieto ? 0 : ahora * .0011)); act[j + 2] += e * o * .3; const m = e * Math.max(0, (o - .86) / .14); for (let k = 0; k < 3; k++) act[j + 4 + k] += (ambar[k] - act[j + 4 + k]) * m; }
+      if (mov?.[pos[i]]?.[5]) { const barca = mov[pos[i]][5] > 1, x = barca ? .45 : a[j], z = barca ? .8 : a[j + 1], o = Math.sin(Math.hypot(x + 1.6, z - .8) * 2.5 - (quieto ? 0 : ahora * .0011)); act[j + 8] += e * (o * .022 - .022); if (!barca) { const m = e * Math.max(0, (o - .7) / .3) * .5; for (let k = 0; k < 3; k++) act[j + 4 + k] += (K.claro[k] - act[j + 4 + k]) * m; } }
     }
     if (ola) { if (ahora - ola.t > 2600) ola = null; sigue = true; }
-    if (g < 1 || (!quieto && actual === 'portada') || (actual === 'agua' && !quieto)) sigue = true;
+    const fondo = !quieto && !reposo && (actual === 'portada' || actual === 'agua'); if (g < 1) sigue = true;
     const c = [...C[actual], 0, 0].slice(0, 6), v = quieto ? 1 : 1 - Math.exp(-dt * 3.6);
     if (oscuro) c[4] = 1; else if (C[actual].length < 5) c[4] = 0; if (C[actual].length < 6) c[5] = 0;
     c[0] += (avance - .5) * .3; for (let k = 0; k < 6; k++) { const d = c[k] - cam[k]; cam[k] += d * v; if (Math.abs(d) > .002) sigue = true; }
     for (let k = 0; k < 4; k++) { const d = (k < 3 ? ambar[k] : actual === 'noche' ? 0 : tinte) - velo[k]; velo[k] += d * v; if (Math.abs(d) > .002) sigue = true; }
     for (let k = 0; k < 2; k++) { const d = punt[k] - pd[k]; pd[k] += d * (1 - Math.exp(-dt * 4)); if (Math.abs(d) > .004) sigue = true; }
     // En escritorio la escena se corre a la derecha; en teléfono, hacia arriba.
-    const ancho = W > 1000, centro = actual === 'fondo' || actual === 'noche', mx = ancho && !centro ? (actual === 'portada' ? .46 : .36) : 0, my = ancho ? (actual === 'portada' ? .3 : 0) : centro ? 0 : actual === 'portada' ? .17 : .42;
+    const ancho = W > 1000, centro = actual === 'fondo' || actual === 'noche', mx = ancho && !centro ? (actual === 'portada' ? .46 : .36) : 0, my = ancho ? (actual === 'portada' ? .3 : 0) : centro ? 0 : actual === 'portada' ? .17 : FIG[actual] ? .37 : .43;
     if (!cuadro.ya) { desX = mx; desY = my; cuadro.ya = 1; } desX += (mx - desX) * v; desY += (my - desY) * v; if (Math.abs(mx - desX) + Math.abs(my - desY) > .002) sigue = true;
     giroS += (giro - giroS) * (quieto ? 1 : 1 - Math.exp(-dt * 7)); if (Math.abs(giro - giroS) > .002) sigue = true;
-    const az = cam[0] + giroS + (actual === 'portada' && !quieto ? Math.sin(ahora * .00025) * .28 : 0) + pd[0] * .07, el = cam[1] + pd[1] * .04, R = cam[2] * (ancho ? 1 : actual === 'portada' ? (W / H < .7 ? 1.42 : 1.2) : W / H < .7 ? 1.4 : 1.15), T = [0, cam[3], 0];
+    const az = cam[0] + giroS + (actual === 'portada' && !quieto ? Math.sin(ahora * .00025) * .28 : 0) + pd[0] * .07, el = cam[1] + pd[1] * .04, R = cam[2] * (ancho ? 1 : actual === 'portada' ? (W / H < .7 ? 1.42 : 1.2) : FIG[actual] ? (W / H < .7 ? 1.85 : 1.3) : W / H < .7 ? 1.72 : 1.25), T = [0, cam[3], 0];
     ojo = [Math.sin(az) * Math.cos(el) * R, T[1] + Math.sin(el) * R, Math.cos(az) * Math.cos(el) * R];
     const f = 1 / Math.tan(.29), n = 1, le = 70;
     V = mul(new Float32Array([f * H / W, 0, 0, 0, 0, f, 0, 0, -desX, -desY, (le + n) / (n - le), -1, 0, 0, 2 * le * n / (n - le), 0]), mira(ojo, T));
@@ -192,7 +289,8 @@ window.crearEscena = lienzo => {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, lienzo.width, lienzo.height); gl.clearColor(...fd, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform1f(u.sombra, 0); gl.uniform1f(u.noche, cam[4]); gl.uniform1f(u.bruma, cam[5]); gl.uniform1f(u.escala, 15 / R); gl.uniform3fv(u.fondo, fd); gl.uniform3fv(u.ojo, ojo);
     gl.drawArrays(gl.TRIANGLES, 0, vert.length / 8);
-    if (sigue) pedir();
+    solo = fondo && !sigue; if (sigue || fondo) { if (nitido) { nitido = false; if (calidad < 1) { vivo = true; medir(); vivo = false; } } pedir(); }
+    else if (!nitido) { nitido = true; if (calidad < 1) medir(); }
   };
   const pedir = () => { if (!vivo) { vivo = true; requestAnimationFrame(cuadro); } };
   let clave = '';
@@ -214,6 +312,7 @@ window.crearEscena = lienzo => {
   new ResizeObserver(medir).observe(lienzo);
   return {
     ir, etapa: e => { etapa = e; if (actual === 'decidir') ir(actual, null, true); },
+    reposo: v => { if (v !== reposo) { reposo = v; if (!v) pedir(); } },
     girar: d => { giro += d; pedir(); },
     saltar: (px, py) => { const i = cerca(px, py, 90); if (i === null || quieto) return false; ola = { x: act[i * 12], z: act[i * 12 + 1], t: performance.now() }; pedir(); return true; },
     avance: v => { avance = v; pedir(); },

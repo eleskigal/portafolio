@@ -46,8 +46,8 @@
   let ultimo = -1;
   const tocar = e => { if (!enMapa(e)) return; const i = escena?.buscar(e.clientX, e.clientY); if (i != null && i !== ultimo) { ultimo = i; leer(i); escena.marcar(i); } };
   addEventListener('pointermove', e => {
-    escena?.puntero(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
-    if (e.pointerType === 'mouse') tocar(e);
+    if (e.pointerType !== 'mouse') return;
+    escena?.puntero(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); tocar(e);
     const v = e.target.closest?.('.vidrio'); if (v) { const r = v.getBoundingClientRect(); v.style.setProperty('--lx', e.clientX - r.left + 'px'); v.style.setProperty('--ly', e.clientY - r.top + 'px'); }
   }, { passive: true });
   addEventListener('click', tocar);
@@ -73,7 +73,7 @@ const ac = e => getComputedStyle(e).getPropertyValue('--ac').trim(), hitos = $$(
   caras.forEach((c, k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = $('h2', c).textContent; b.onclick = () => abrir(k); barra.append(b); });
   $('.vistazo').prepend(barra); $('.vistazo').classList.add('lista'); abrir(0);
   /* En pantallas angostas la ciudad se atenúa al bajar, para que ningún texto quede sobre las piezas */
-  const lienzo = $('canvas'), atenuar = () => { lienzo.style.opacity = angosto.matches && vigente?.id === 'inicio' ? Math.max(.08, 1 - scrollY / 200) : ''; };
+  const lienzo = $('canvas'), atenuar = () => { const p = angosto.matches && vigente?.id === 'inicio'; lienzo.style.opacity = p ? Math.max(.08, 1 - scrollY / 200) : ''; escena?.reposo(p && scrollY > 184); };
   addEventListener('scroll', atenuar, { passive: true }); angosto.addEventListener('change', atenuar);
   /* Girar con arrastre horizontal y mover las piezas con un toque */
   let arrastre = null; const libre = t => !t.closest?.('.marco>*,.nav,dialog,a,button');
@@ -99,22 +99,22 @@ const ac = e => getComputedStyle(e).getPropertyValue('--ac').trim(), hitos = $$(
   addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); mover();
 
   /* Vidrio líquido: el borde refracta lo que hay detrás. Solo Chromium admite filtros SVG en backdrop-filter. */
-  if (window.chrome && !matchMedia('(prefers-reduced-transparency: reduce)').matches) {
+  if (window.chrome && matchMedia('(min-width:1001px) and (hover:hover)').matches && !matchMedia('(prefers-reduced-transparency: reduce)').matches) {
     const caja = $('#lentes'); let id = 0;
     const lente = el => {
       const w = el.offsetWidth, h = el.offsetHeight; if (!w || el._w === w && el._h === h) return; el._w = w; el._h = h;
-      const k = 2, W = Math.ceil(w / k), H = Math.ceil(h / k), r = Math.min(parseFloat(getComputedStyle(el).borderRadius) || 24, h / 2), borde = Math.min(26, h / 2.4);
+      const k = 2, W = Math.ceil(w / k), H = Math.ceil(h / k), r = Math.min(parseFloat(getComputedStyle(el).borderRadius) || 24, h / 2), borde = Math.min(30, h / 2.2);
       const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), im = x.createImageData(W, H);
       for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
         const px = (i + .5) * k - w / 2, py = (j + .5) * k - h / 2, qx = Math.abs(px) - (w / 2 - r), qy = Math.abs(py) - (h / 2 - r);
         let nx, ny, d; if (qx > 0 && qy > 0) { const m = Math.hypot(qx, qy) || 1; nx = qx / m; ny = qy / m; d = r - m; } else if (qx > qy) { nx = 1; ny = 0; d = r - qx; } else { nx = 0; ny = 1; d = r - qy; }
-        const f = Math.pow(Math.max(0, 1 - Math.max(0, d) / borde), 2.2), o = (j * W + i) * 4;
+        const f = Math.pow(Math.max(0, 1 - Math.max(0, d) / borde), 2.6), o = (j * W + i) * 4;
         im.data[o] = 128 - Math.sign(px) * nx * f * 127; im.data[o + 1] = 128 - Math.sign(py) * ny * f * 127; im.data[o + 2] = 128; im.data[o + 3] = 255;
       }
       x.putImageData(im, 0, 0);
       const n = el._f ||= 'lente' + id++; document.getElementById(n)?.closest('svg').remove();
-      caja.insertAdjacentHTML('beforeend', `<svg width="0" height="0"><filter id="${n}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="72" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`);
-      el.style.backdropFilter = `blur(${el.classList.contains('tarjeta') ? 9 : 5}px) url(#${n}) saturate(1.5)`;
+      caja.insertAdjacentHTML('beforeend', `<svg width="0" height="0"><filter id="${n}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="56" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`);
+      el.style.backdropFilter = `blur(3px) url(#${n}) blur(${el.matches('.tarjeta,.ficha,.linea') ? 9 : 5}px) saturate(1.6)`;
     };
     const ro = new ResizeObserver(v => v.forEach(x => lente(x.target))); $$('[data-lente]').forEach(e => ro.observe(e));
   }

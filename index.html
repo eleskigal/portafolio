@@ -8,6 +8,7 @@
 <meta name="claude:search" content="Sitio de portafolio de Julián Umaña, economista y analista de datos en Bogotá. La portada resume experiencia 2018–2026 en una línea de tiempo que lleva a cada cargo, además de estudios, herramientas y contacto. Debajo cuenta cómo se construye una decisión con un mapa 3D de ladrillos de 1.109 sectores de Bogotá, con buscador, y muestra visores, tableros y láminas. El color cambia con cada entidad y hay modo claro y oscuro.">
 <meta name="theme-color" content="#fcfbf8">
 <script>(()=>{let t;try{t=localStorage.getItem("tema")}catch(e){}document.documentElement.dataset.tema=t||(matchMedia("(prefers-color-scheme:dark)").matches?"oscuro":"claro")})()</script>
+<link rel="preload" href="fonts/Montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -162,7 +163,7 @@
   </div>
 </section>
 
-<section class="acto" id="victimas" data-ent="bogota" data-escena="registros" data-nota="Composición ilustrativa: registros apilados en columnas, como en un archivo Parquet">
+<section class="acto" id="victimas" data-ent="bogota" data-escena="barrio" data-nota="Composición ilustrativa: un barrio en ladera, porque detrás de cada registro hay un hogar">
   <div class="marco"><article class="lado tarjeta vidrio" data-lente>
     <p class="rotulo">Jul. 2026 – hoy · Economista</p>
     <h2>Observatorio Distrital de <span class="clave">Víctimas</span></h2>
@@ -182,27 +183,27 @@
     <div class="cabeza"><p class="rotulo">Observatorio Distrital de Víctimas · Trabajo realizado</p>
     <h2>De la encuesta al tablero, y del tablero a <span class="clave">la conversación</span></h2></div>
     <div class="galeria">
-      <figure class="g7"><button type="button" class="pantalla" data-ver="pbi-pobreza" aria-label="Ampliar imagen. Visor en Power BI de la Encuesta Multipropósito 2025: 30,7% de las personas en hogares que reportan víctimas está en pobreza monetaria, frente a 21,3% en el resto"><img src="obra/pbi-pobreza.jpg" width="982" height="750" alt="Visor en Power BI de la Encuesta Multipropósito 2025: 30,7% de las personas en hogares que reportan víctimas está en pobreza monetaria, frente a 21,3% en el resto"></button>
+      <figure class="g7"><button type="button" class="pantalla" data-ver="pbi-pobreza" aria-label="Ampliar imagen. Visor en Power BI de la Encuesta Multipropósito 2025: 30,7% de las personas en hogares que reportan víctimas está en pobreza monetaria, frente a 21,3% en el resto"><img src="obra/pbi-pobreza.jpg" srcset="obra/pbi-pobreza-s.webp 900w, obra/pbi-pobreza.jpg 982w" sizes="(max-width:1000px) 75vw, 60vw" width="982" height="750" alt="Visor en Power BI de la Encuesta Multipropósito 2025: 30,7% de las personas en hogares que reportan víctimas está en pobreza monetaria, frente a 21,3% en el resto"></button>
         <figcaption><strong>Un visor en Power BI que explica cada cifra</strong>Compara los hogares que reportan víctimas con el resto de la ciudad, por localidad y tema, y solo publica datos con precisión suficiente.</figcaption></figure>
-      <figure class="g5"><button type="button" class="pantalla" data-ver="pbi-localidades" aria-label="Ampliar imagen. Página de localidades del visor, con barras ordenadas y mapa de Bogotá"><img src="obra/pbi-localidades.jpg" width="982" height="745" alt="Página de localidades del visor, con barras ordenadas y mapa de Bogotá" loading="lazy"></button>
+      <figure class="g5"><button type="button" class="pantalla" data-ver="pbi-localidades" aria-label="Ampliar imagen. Página de localidades del visor, con barras ordenadas y mapa de Bogotá"><img src="obra/pbi-localidades.jpg" srcset="obra/pbi-localidades-s.webp 900w, obra/pbi-localidades.jpg 982w" sizes="(max-width:1000px) 75vw, 60vw" width="982" height="745" alt="Página de localidades del visor, con barras ordenadas y mapa de Bogotá" loading="lazy" decoding="async"></button>
         <figcaption><strong>Territorio, en la misma lectura</strong>El título se recalcula con los filtros y dice el resultado.</figcaption></figure>
-      <figure class="g4"><button type="button" class="pantalla vertical" data-ver="carrusel-1" aria-label="Ampliar imagen. Lámina de carrusel: en 2025 el empleo de las víctimas subió 5,9 puntos"><img src="obra/carrusel-1.jpg" width="900" height="1125" alt="Lámina de carrusel: en 2025 el empleo de las víctimas subió 5,9 puntos" loading="lazy"></button></figure>
-      <figure class="g4"><button type="button" class="pantalla vertical" data-ver="carrusel-2" aria-label="Ampliar imagen. Lámina de carrusel: menos mujeres víctimas tienen empleo, 65,1% frente a 79,3% de los hombres"><img src="obra/carrusel-2.jpg" width="900" height="1125" alt="Lámina de carrusel: menos mujeres víctimas tienen empleo, 65,1% frente a 79,3% de los hombres" loading="lazy"></button></figure>
-      <figure class="g4"><button type="button" class="pantalla vertical" data-ver="carrusel-3" aria-label="Ampliar imagen. Lámina de carrusel: en el mismo tipo de trabajo las víctimas ganan menos"><img src="obra/carrusel-3.jpg" width="900" height="1125" alt="Lámina de carrusel: en el mismo tipo de trabajo las víctimas ganan menos" loading="lazy"></button></figure>
+      <figure class="g4"><button type="button" class="pantalla vertical" data-ver="carrusel-1" aria-label="Ampliar imagen. Lámina de carrusel: en 2025 el empleo de las víctimas subió 5,9 puntos"><img src="obra/carrusel-1.jpg" srcset="obra/carrusel-1-s.webp 480w, obra/carrusel-1.jpg 900w" sizes="(max-width:1000px) 32vw, 33vw" width="900" height="1125" alt="Lámina de carrusel: en 2025 el empleo de las víctimas subió 5,9 puntos" loading="lazy" decoding="async"></button></figure>
+      <figure class="g4"><button type="button" class="pantalla vertical" data-ver="carrusel-2" aria-label="Ampliar imagen. Lámina de carrusel: menos mujeres víctimas tienen empleo, 65,1% frente a 79,3% de los hombres"><img src="obra/carrusel-2.jpg" srcset="obra/carrusel-2-s.webp 480w, obra/carrusel-2.jpg 900w" sizes="(max-width:1000px) 32vw, 33vw" width="900" height="1125" alt="Lámina de carrusel: menos mujeres víctimas tienen empleo, 65,1% frente a 79,3% de los hombres" loading="lazy" decoding="async"></button></figure>
+      <figure class="g4"><button type="button" class="pantalla vertical" data-ver="carrusel-3" aria-label="Ampliar imagen. Lámina de carrusel: en el mismo tipo de trabajo las víctimas ganan menos"><img src="obra/carrusel-3.jpg" srcset="obra/carrusel-3-s.webp 480w, obra/carrusel-3.jpg 900w" sizes="(max-width:1000px) 32vw, 33vw" width="900" height="1125" alt="Lámina de carrusel: en el mismo tipo de trabajo las víctimas ganan menos" loading="lazy" decoding="async"></button></figure>
       <p class="g12 pie"><strong>Mercado laboral contado en láminas</strong>Un carrusel que traduce las estimaciones de encuesta a frases que cualquiera entiende y aclara cuándo una diferencia no supera el margen de error.</p>
-      <figure class="g6"><button type="button" class="pantalla" data-ver="pobreza" aria-label="Ampliar imagen. Lámina de presentación: la pobreza monetaria de las víctimas cae 42% desde 2021"><img src="obra/pobreza.jpg" width="1400" height="788" alt="Lámina de presentación: la pobreza monetaria de las víctimas cae 42% desde 2021" loading="lazy"></button>
+      <figure class="g6"><button type="button" class="pantalla" data-ver="pobreza" aria-label="Ampliar imagen. Lámina de presentación: la pobreza monetaria de las víctimas cae 42% desde 2021"><img src="obra/pobreza.jpg" srcset="obra/pobreza-s.webp 900w, obra/pobreza.jpg 1400w" sizes="(max-width:1000px) 75vw, 60vw" width="1400" height="788" alt="Lámina de presentación: la pobreza monetaria de las víctimas cae 42% desde 2021" loading="lazy" decoding="async"></button>
         <figcaption><strong>Presentación de resultados</strong>El título da la conclusión y la gráfica la sostiene.</figcaption></figure>
-      <figure class="g6"><button type="button" class="pantalla" data-ver="kobo-1" aria-label="Ampliar imagen. Lámina de capacitación para encuestadores sobre cómo calcular cuánto pesa el arriendo en el gasto"><img src="obra/kobo-1.jpg" width="1400" height="788" alt="Lámina de capacitación para encuestadores sobre cómo calcular cuánto pesa el arriendo en el gasto" loading="lazy"></button>
+      <figure class="g6"><button type="button" class="pantalla" data-ver="kobo-1" aria-label="Ampliar imagen. Lámina de capacitación para encuestadores sobre cómo calcular cuánto pesa el arriendo en el gasto"><img src="obra/kobo-1.jpg" srcset="obra/kobo-1-s.webp 900w, obra/kobo-1.jpg 1400w" sizes="(max-width:1000px) 75vw, 60vw" width="1400" height="788" alt="Lámina de capacitación para encuestadores sobre cómo calcular cuánto pesa el arriendo en el gasto" loading="lazy" decoding="async"></button>
         <figcaption><strong>Capacitación de encuestadores</strong>La calidad del dato se cuida desde la entrevista, con ejemplos y verificaciones en KoboToolbox.</figcaption></figure>
-      <figure class="g6"><button type="button" class="pantalla" data-ver="operativo-tiempo" aria-label="Ampliar imagen. Lámina del operativo de línea base: la entrevista dura unos 32 minutos y el módulo de gastos es el más largo, con 7,4 minutos"><img src="obra/operativo-tiempo.jpg" width="1400" height="788" alt="Lámina del operativo de línea base: la entrevista dura unos 32 minutos y el módulo de gastos es el más largo, con 7,4 minutos" loading="lazy"></button>
+      <figure class="g6"><button type="button" class="pantalla" data-ver="operativo-tiempo" aria-label="Ampliar imagen. Lámina del operativo de línea base: la entrevista dura unos 32 minutos y el módulo de gastos es el más largo, con 7,4 minutos"><img src="obra/operativo-tiempo.jpg" srcset="obra/operativo-tiempo-s.webp 900w, obra/operativo-tiempo.jpg 1400w" sizes="(max-width:1000px) 75vw, 60vw" width="1400" height="788" alt="Lámina del operativo de línea base: la entrevista dura unos 32 minutos y el módulo de gastos es el más largo, con 7,4 minutos" loading="lazy" decoding="async"></button>
         <figcaption><strong>Cuánto dura una entrevista</strong>El tiempo esperado de cada módulo define los turnos y lo que se avisa en la llamada.</figcaption></figure>
-      <figure class="g6"><button type="button" class="pantalla" data-ver="operativo-calendario" aria-label="Ampliar imagen. Lámina del operativo de línea base: calendario de doce días con las citas el día 6 y el cierre el día 10"><img src="obra/operativo-calendario.jpg" width="1400" height="788" alt="Lámina del operativo de línea base: calendario de doce días con las citas el día 6 y el cierre el día 10" loading="lazy"></button>
+      <figure class="g6"><button type="button" class="pantalla" data-ver="operativo-calendario" aria-label="Ampliar imagen. Lámina del operativo de línea base: calendario de doce días con las citas el día 6 y el cierre el día 10"><img src="obra/operativo-calendario.jpg" srcset="obra/operativo-calendario-s.webp 900w, obra/operativo-calendario.jpg 1400w" sizes="(max-width:1000px) 75vw, 60vw" width="1400" height="788" alt="Lámina del operativo de línea base: calendario de doce días con las citas el día 6 y el cierre el día 10" loading="lazy" decoding="async"></button>
         <figcaption><strong>Un operativo con calendario y equipo</strong>Cada día tiene una tarea y un número de personas, desde reservar salas hasta revisar la calidad.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="acto" id="dane" data-ent="dane" data-escena="cruce" data-nota="Composición ilustrativa: dos sistemas frente a frente; en color, lo que no coincide">
+<section class="acto" id="dane" data-ent="dane" data-escena="calendario" data-nota="Composición ilustrativa: 41 casillas, una por cada reporte del visor; en color, los que piden atención">
   <div class="marco"><article class="lado tarjeta vidrio" data-lente>
     <p class="rotulo">Ene. – dic. 2026 · Economista</p>
     <h2><span class="clave">DANE</span>, Censos y Demografía</h2>
@@ -212,7 +213,7 @@
       <div><dt>Análisis</dt><dd>Conciliación presupuestal automatizada en Python con Polars.</dd></div>
       <div><dt>Para decidir</dt><dd>Tableros de seguimiento presupuestal y contractual, y un visor con semáforo de alertas para 41 reportes.</dd></div>
     </dl>
-    <figure><button type="button" class="pantalla" data-ver="dane-reportes" aria-label="Ampliar imagen. Visor de seguimiento de reportes: 1 vencido, 2 por vencer, 5 en plazo, 25 entregados y 8 sin programar"><img src="obra/dane-reportes.jpg" width="1264" height="548" alt="Visor de seguimiento de reportes: 1 vencido, 2 por vencer, 5 en plazo, 25 entregados y 8 sin programar" loading="lazy"></button></figure>
+    <figure><button type="button" class="pantalla" data-ver="dane-reportes" aria-label="Ampliar imagen. Visor de seguimiento de reportes: 1 vencido, 2 por vencer, 5 en plazo, 25 entregados y 8 sin programar"><img src="obra/dane-reportes.jpg" srcset="obra/dane-reportes-s.webp 900w, obra/dane-reportes.jpg 1264w" sizes="(max-width:1000px) 75vw, 60vw" width="1264" height="548" alt="Visor de seguimiento de reportes: 1 vencido, 2 por vencer, 5 en plazo, 25 entregados y 8 sin programar" loading="lazy" decoding="async"></button></figure>
     <p class="fuente">Fuente: Visor de Seguimiento de Reportes, DANE–DCD, corte del 2 de junio de 2026.</p>
   </article></div>
 </section>
@@ -222,19 +223,19 @@
     <div class="cabeza"><p class="rotulo">DANE · Trabajo realizado</p>
     <h2>Un censo explicado para que <span class="clave">se pueda decidir</span></h2></div>
     <div class="galeria">
-      <figure class="g12 doblada"><button type="button" class="pantalla" data-ver="censo-piloto" aria-label="Ampliar imagen. Lámina sobre el piloto en Uribia: el 77% del territorio queda a más de 4 horas de la sede operativa, según un modelo ilustrativo"><img src="obra/censo-piloto.jpg" width="1400" height="788" alt="Lámina sobre el piloto en Uribia: el 77% del territorio queda a más de 4 horas de la sede operativa, según un modelo ilustrativo" loading="lazy"></button>
+      <figure class="g12 doblada"><button type="button" class="pantalla" data-ver="censo-piloto" aria-label="Ampliar imagen. Lámina sobre el piloto en Uribia: el 77% del territorio queda a más de 4 horas de la sede operativa, según un modelo ilustrativo"><img src="obra/censo-piloto.jpg" srcset="obra/censo-piloto-s.webp 900w, obra/censo-piloto.jpg 1400w" sizes="(max-width:1000px) 75vw, 60vw" width="1400" height="788" alt="Lámina sobre el piloto en Uribia: el 77% del territorio queda a más de 4 horas de la sede operativa, según un modelo ilustrativo" loading="lazy" decoding="async"></button>
         <figcaption><strong>Cuánto se tarda en llegar a cada ranchería</strong>Un modelo ilustrativo de tiempos de viaje ayuda a definir equipos, días y rutas antes de salir a campo.</figcaption></figure>
-      <figure class="g6"><button type="button" class="pantalla" data-ver="censo-vigencia" aria-label="Ampliar imagen. Lámina de inversión del censo 2029 por año: 2029 concentra el 80,9% de 1,33 billones de pesos de 2025"><img src="obra/censo-vigencia.jpg" width="1400" height="788" alt="Lámina de inversión del censo 2029 por año: 2029 concentra el 80,9% de 1,33 billones de pesos de 2025" loading="lazy"></button>
+      <figure class="g6"><button type="button" class="pantalla" data-ver="censo-vigencia" aria-label="Ampliar imagen. Lámina de inversión del censo 2029 por año: 2029 concentra el 80,9% de 1,33 billones de pesos de 2025"><img src="obra/censo-vigencia.jpg" srcset="obra/censo-vigencia-s.webp 900w, obra/censo-vigencia.jpg 1400w" sizes="(max-width:1000px) 75vw, 60vw" width="1400" height="788" alt="Lámina de inversión del censo 2029 por año: 2029 concentra el 80,9% de 1,33 billones de pesos de 2025" loading="lazy" decoding="async"></button>
         <figcaption><strong>Cuánto cuesta y cuándo</strong>Una sola gráfica muestra que 2029 concentra el 80,9% de la inversión estimada.</figcaption></figure>
-      <figure class="g6"><button type="button" class="pantalla" data-ver="censo-componentes" aria-label="Ampliar imagen. Lámina de componentes de la inversión: el personal de campo pesa 37,8% y el transporte 18,1%"><img src="obra/censo-componentes.jpg" width="1400" height="788" alt="Lámina de componentes de la inversión: el personal de campo pesa 37,8% y el transporte 18,1%" loading="lazy"></button>
+      <figure class="g6"><button type="button" class="pantalla" data-ver="censo-componentes" aria-label="Ampliar imagen. Lámina de componentes de la inversión: el personal de campo pesa 37,8% y el transporte 18,1%"><img src="obra/censo-componentes.jpg" srcset="obra/censo-componentes-s.webp 900w, obra/censo-componentes.jpg 1400w" sizes="(max-width:1000px) 75vw, 60vw" width="1400" height="788" alt="Lámina de componentes de la inversión: el personal de campo pesa 37,8% y el transporte 18,1%" loading="lazy" decoding="async"></button>
         <figcaption><strong>En qué se invierte</strong>El tamaño de cada bloque deja ver el peso del personal de campo y del transporte.</figcaption></figure>
-      <figure class="g12 doblada"><button type="button" class="pantalla" data-ver="dane-secop" aria-label="Ampliar imagen. Tablero en Power BI del cierre de contratos en SECOP: de 78 contratos de la vigencia 2024, 39 están cerrados, 37 pendientes y 2 sin estado"><img src="obra/dane-secop.jpg" width="1407" height="512" alt="Tablero en Power BI del cierre de contratos en SECOP: de 78 contratos de la vigencia 2024, 39 están cerrados, 37 pendientes y 2 sin estado" loading="lazy"></button>
+      <figure class="g12 doblada"><button type="button" class="pantalla" data-ver="dane-secop" aria-label="Ampliar imagen. Tablero en Power BI del cierre de contratos en SECOP: de 78 contratos de la vigencia 2024, 39 están cerrados, 37 pendientes y 2 sin estado"><img src="obra/dane-secop.jpg" srcset="obra/dane-secop-s.webp 900w, obra/dane-secop.jpg 1407w" sizes="(max-width:1000px) 75vw, 60vw" width="1407" height="512" alt="Tablero en Power BI del cierre de contratos en SECOP: de 78 contratos de la vigencia 2024, 39 están cerrados, 37 pendientes y 2 sin estado" loading="lazy" decoding="async"></button>
         <figcaption><strong>Qué contratos faltan por cerrar</strong>Un tablero en Power BI que responde primero cuántos contratos siguen pendientes en SECOP y permite filtrar por estado, vigencia y responsable.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="acto" id="ambiente" data-ent="ambiente" data-escena="agua" data-nota="Composición ilustrativa: una señal que se propaga por el sector">
+<section class="acto" id="ambiente" data-ent="ambiente" data-escena="agua" data-nota="Composición ilustrativa: el agua baja de la montaña, llena el lago y sigue su curso">
   <div class="marco"><article class="lado tarjeta vidrio" data-lente>
     <p class="rotulo">Ene. – oct. 2026 · Economista</p>
     <h2>Ministerio de <span class="clave">Ambiente</span> y Desarrollo Sostenible</h2>
@@ -244,12 +245,12 @@
       <div><dt>También</dt><dd>El diseño de la evaluación de impacto de los créditos de Finagro en la Amazonia, con datos de panel y diferencias en diferencias.</dd></div>
       <div><dt>Para decidir</dt><dd>Una calculadora por municipio y uso del agua, escenarios comparables y un documento breve de política.</dd></div>
     </dl>
-    <figure><button type="button" class="pantalla" data-ver="tua" aria-label="Ampliar imagen. Calculadora de la Tasa por Utilización de Agua: ejemplo de uso agropecuario en Villavicencio con un monto anual de 446.443 pesos y el detalle del cálculo"><img src="obra/tua.jpg" width="1080" height="718" alt="Calculadora de la Tasa por Utilización de Agua: ejemplo de uso agropecuario en Villavicencio con un monto anual de 446.443 pesos y el detalle del cálculo" loading="lazy"></button></figure>
+    <figure><button type="button" class="pantalla" data-ver="tua" aria-label="Ampliar imagen. Calculadora de la Tasa por Utilización de Agua: ejemplo de uso agropecuario en Villavicencio con un monto anual de 446.443 pesos y el detalle del cálculo"><img src="obra/tua.jpg" srcset="obra/tua-s.webp 900w, obra/tua.jpg 1080w" sizes="(max-width:1000px) 75vw, 60vw" width="1080" height="718" alt="Calculadora de la Tasa por Utilización de Agua: ejemplo de uso agropecuario en Villavicencio con un monto anual de 446.443 pesos y el detalle del cálculo" loading="lazy" decoding="async"></button></figure>
     <p class="fuente">Fuente: calculadora TUA, Ministerio de Ambiente, 2026. Ejemplo con datos supuestos.</p>
   </article></div>
 </section>
 
-<section class="acto" id="igualdad" data-ent="igualdad" data-escena="focal" data-nota="Composición ilustrativa: un grupo priorizado dentro del total">
+<section class="acto" id="igualdad" data-ent="igualdad" data-escena="personas" data-nota="Composición ilustrativa: un grupo priorizado entre todas las personas">
   <div class="marco"><article class="lado tarjeta vidrio" data-lente>
     <p class="rotulo">2024 – 2026 · Profesional especializado</p>
     <h2>Ministerio de <span class="clave">Igualdad</span> y Equidad</h2>
@@ -263,7 +264,7 @@
   </article></div>
 </section>
 
-<section class="acto" id="aeronautica" data-ent="aero" data-escena="alerta" data-nota="Composición ilustrativa: seis indicadores; en color, el que se sale de lo habitual">
+<section class="acto" id="aeronautica" data-ent="aero" data-escena="avion" data-nota="Composición ilustrativa: la torre de control ve la señal antes de que el avión se aleje">
   <div class="marco"><article class="lado tarjeta vidrio" data-lente>
     <p class="rotulo">2023 – 2024 · Oficina de Analítica</p>
     <h2><span class="clave">Aeronáutica Civil</span> de Colombia</h2>
@@ -277,7 +278,7 @@
   </article></div>
 </section>
 
-<section class="acto" id="educacion" data-ent="coalicion" data-escena="avance" data-nota="Composición ilustrativa: avance por tramos hacia una meta">
+<section class="acto" id="educacion" data-ent="coalicion" data-escena="libros" data-nota="Composición ilustrativa: libros que sostienen un birrete, la meta del derecho a la educación">
   <div class="marco"><article class="lado tarjeta vidrio" data-lente>
     <p class="rotulo">2018 – 2020 y 2022 – 2023 · Economista</p>
     <h2>Coalición Colombiana por el Derecho a la <span class="clave">Educación</span></h2>
@@ -290,7 +291,7 @@
   </article></div>
 </section>
 
-<section class="acto" id="paquirri" data-ent="paquirri" data-escena="empresa" data-nota="Composición ilustrativa: un ciclo de caja con un punto que pide atención">
+<section class="acto" id="paquirri" data-ent="paquirri" data-escena="tienda" data-nota="Composición ilustrativa: un negocio en marcha, el punto de partida de cada diagnóstico">
   <div class="marco"><article class="lado tarjeta vidrio" data-lente>
     <p class="rotulo">2020 – 2022 · Analista financiero</p>
     <h2>Producciones <span class="clave">Paquirri</span> S.A.S.</h2>
