@@ -63,10 +63,9 @@ const ac = e => getComputedStyle(e).getPropertyValue('--ac').trim(), hitos = $$(
   /* La ciudad de la portada toma el color del cargo que se señala o se desliza */
   const elegir = x => { if (elegido === x) return; elegido = x; const t = $('.portada h1'); if (x) t.dataset.ent = x.dataset.ent; else delete t.dataset.ent; hitos.forEach(o => o.classList.toggle('actual', o === x)); if (vigente?.id === 'inicio') pintar(); };
   hitos.forEach(x => { x.addEventListener('pointerenter', e => e.pointerType === 'mouse' && elegir(x)); x.addEventListener('pointerleave', e => e.pointerType === 'mouse' && elegir(null)); x.addEventListener('focus', () => x.matches(':focus-visible') && elegir(x)); x.addEventListener('blur', () => innerWidth > 1000 && elegir(null)); });
-  const riel = $('.tiempo ol'), angosto = matchMedia('(max-width:1000px)'); let tocado = false;
-  const centrar = () => { if (angosto.matches) { riel.scrollLeft = riel.scrollWidth; } else elegir(null); }; centrar(); angosto.addEventListener('change', centrar);
-  riel.addEventListener('pointerdown', () => { tocado = true; });
-  riel.addEventListener('scroll', () => { if (!angosto.matches || !tocado) return; const r = riel.getBoundingClientRect(), f = riel.scrollLeft / Math.max(1, riel.scrollWidth - riel.clientWidth), m = r.left + r.width * f; elegir(hitos.reduce((o, x) => { const q = x.getBoundingClientRect(), d = Math.abs(q.left + q.width * f - m); return d < o[0] ? [d, x] : o; }, [1e9, null])[1]); }, { passive: true });
+  /* En pantallas angostas la línea va en vertical y empieza por el cargo actual */
+  const riel = $('.tiempo ol'), cargos = [...riel.children], angosto = matchMedia('(max-width:1000px)');
+  const ordenar = () => { riel.append(...(angosto.matches ? [...cargos].reverse() : cargos)); elegir(null); }; ordenar(); angosto.addEventListener('change', ordenar);
   /* En pantallas angostas, el resumen se consulta por pestañas */
   const caras = $$('.vistazo>div'), barra = document.createElement('div'); barra.className = 'segmento pestanas';
   const abrir = k => { caras.forEach((c, n) => c.classList.toggle('abierta', n === k)); [...barra.children].forEach((b, n) => b.setAttribute('aria-pressed', n === k)); };
